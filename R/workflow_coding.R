@@ -99,7 +99,9 @@ wf_validate_records <- function(records, previous = NULL, topic_catalog = wf_rea
       if (file.exists(path)) {
         decision <- wf_read(path)
         components <- trimws(strsplit(wf_text(decision$eligible_quantitative_components[match(records$paper_id[i], decision$paper_id)]), ";", fixed = TRUE)[[1]])
-        if (!records$component_label[i] %in% components) stop("Componente non eleggibile: ", records$matrix_id[i])
+        if (!records$component_label[i] %in% components)
+          stop("Componente non eleggibile: ", records$matrix_id[i],
+            ". Riconcilia i campioni con il full text prima di aggiornare i risultati.")
       }
     }
   }
@@ -190,6 +192,7 @@ wf_prepare_coding <- function(batch, download_date = NULL) {
   }
   eligibility <- ft_read_canonical_decisions(p$ft)
   records <- wf_read(wf_records_path)
+  before <- records
   input <- wf_read(p$input)
   for (i in which(eligibility$final_route %in% c("review", "meta", "both"))) {
     decision <- eligibility[i, ]; id <- decision$paper_id
@@ -222,6 +225,7 @@ wf_prepare_coding <- function(batch, download_date = NULL) {
     records$batch_id[records$paper_id == id] <- batch
     records$screening_record_id[records$paper_id == id] <- eligibility$screening_record_id[match(id, eligibility$paper_id)]
   }
+  wf_validate_records(records, before)
   wf_commit(setNames(list(records), wf_records_path)); wf_export_coding(force = TRUE)
   invisible(records)
 }

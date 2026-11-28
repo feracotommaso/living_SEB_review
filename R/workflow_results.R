@@ -1,5 +1,6 @@
 # Readable comparisons replace frozen signatures on derived files.
 wf_build_results <- function(records = wf_read(wf_records_path)) {
+  wf_validate_records(records, records)
   current <- wf_current(records)
   # A completed individual-data extraction owns its analytic N.
   summary_path <- "data/3.meta_data/extraction/summary.csv"

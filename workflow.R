@@ -27,7 +27,11 @@ conferma_duplicati <- function(lotto) {
   wf_script("scripts/screening/01_prepare_title_abstract.R", lotto)
   wf_export_screening(lotto, force = TRUE)
 }
-promuovi_registro <- function(lotto) wf_script("scripts/dedup/06_promote_registry.R", lotto)
+promuovi_registro <- function(lotto) {
+  book <- wf_screen_paths(lotto)$book
+  if (file.exists(book) && wf_book_has_edits(book)) stop("Importa prima le modifiche dello screening.")
+  wf_script("scripts/dedup/06_promote_registry.R", lotto)
+}
 raccogli_abstract <- function(lotto) {
   p <- wf_screen_paths(lotto)
   if (file.exists(p$book) && wf_book_has_edits(p$book)) stop("Importa prima le modifiche dello screening.")

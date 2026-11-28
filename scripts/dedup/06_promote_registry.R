@@ -112,6 +112,7 @@ if (file.exists(comparison_summary_file)) {
 
 proposed <- CiteSource::reimport_csv(proposed_master_file)
 validate_deduplicated_registry(proposed)
+validate_promotion_review(batch_dir, proposed)
 
 confirmation <- readline(
   paste0(
