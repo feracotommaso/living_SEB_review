@@ -118,6 +118,13 @@ Dopo aver controllato conteggi e output:
 source("scripts/dedup/06_promote_registry.R")
 ```
 
+Lo script rilegge le revisioni correnti e ricostruisce in memoria i gruppi di
+duplicati dal risultato preparato, confrontandoli con la proposta da promuovere.
+Decisioni incomplete, coppie diverse o una proposta non più coerente bloccano
+il passaggio prima della conferma. Dopo una modifica alle decisioni ripetere
+`04_update_finalize.R` (oppure `conferma_duplicati(lotto)` nel workflow compatto).
+`promuovi_registro(lotto)` controlla anche le modifiche Excel non ancora importate.
+
 Digitare:
 
 ```text

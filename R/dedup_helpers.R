@@ -829,6 +829,31 @@ load_reviewed_candidates <- function(
   )
 }
 
+# Recheck current decisions against the proposal without writing a new registry.
+validate_promotion_review <- function(batch_dir, proposed) {
+  path <- file.path(batch_dir, "update_dedup_result.rds")
+  if (!file.exists(path)) stop("Missing deduplication result; rerun 03_update_prepare.R and 04_update_finalize.R.")
+  update <- readRDS(path)
+  if (!is.data.frame(update$unique) || !is.data.frame(update$manual_dedup))
+    stop("Invalid deduplication result; rerun 03_update_prepare.R.")
+  validate_deduplicated_registry(update$unique)
+  pairs <- update$manual_dedup
+  book <- file.path(batch_dir, "update_candidate_pairs_review.xlsx")
+  legacy <- file.path(batch_dir, "update_candidate_pairs_reviewed.csv")
+  reviewed <- NULL
+  if (nrow(pairs) || any(file.exists(c(book, legacy, file.path(batch_dir, "human_duplicates.csv")))))
+    reviewed <- load_reviewed_candidates(pairs, book, legacy)
+  expected <- update$unique
+  if (!is.null(reviewed) && any(reviewed$result == "match"))
+    expected <- CiteSource::dedup_citations_add_manual(expected, reviewed)
+  # CSV round-trips and harmless ordering must not change cluster membership or IDs.
+  clusters <- function(x) sort(paste(as.character(x$duplicate_id),
+    vapply(x$record_ids, function(ids) paste(sort(split_record_ids(ids)), collapse = ","), character(1)), sep = "::"))
+  if (!identical(clusters(proposed), clusters(expected)))
+    stop("Duplicate review and proposed registry differ; rerun 04_update_finalize.R before promotion.")
+  invisible(TRUE)
+}
+
 write_human_workbook <- function(data, path, sheet = "records") {
   data <- as.data.frame(data, stringsAsFactors = FALSE)
   data[] <- lapply(data, excel_safe_text)

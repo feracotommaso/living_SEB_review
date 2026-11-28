@@ -49,6 +49,11 @@ promuovi_registro(lotto)
 
 La promozione usa lo script protetto esistente e richiede di digitare `PROMOTE <lotto>` in RStudio. Non aggiorna il registro con coppie irrisolte o un confronto Rayyan discordante. Rayyan resta facoltativo, salvo configurazione esplicita. Non ripetere la preparazione della deduplicazione per un lotto già promosso: riprendi dallo screening.
 
+Prima di promuovere vengono ricontrollate le decisioni correnti sui duplicati e
+la loro corrispondenza con il registro proposto. Le modifiche Excel non importate
+bloccano `promuovi_registro()`. Se cambi una decisione dopo la finalizzazione,
+ripeti `conferma_duplicati(lotto)` prima di promuovere il registro.
+
 L'input per la skill titolo/abstract è:
 
 `data/1.abstracting/<lotto>/title_abstract/<lotto>_title_abstract_input.csv`
@@ -86,6 +91,12 @@ rivedi_full_text(lotto, "0150", "Motivo della rivalutazione")
 ```
 
 R riapre il caso e precompila i valori precedenti. Completa la correzione nell'Excel e importa. Non usare questo comando per cambiare un punteggio o una data: quelle modifiche appartengono alla codifica o allo scoring.
+
+Se la rivalutazione cambia le componenti quantitative ammesse, la preparazione
+della codifica e l'integrazione dei risultati verificano anche i campioni già
+codificati. Una componente non più ammessa blocca il passaggio prima del
+salvataggio: occorre riconciliare esplicitamente campioni e matrici con la nuova
+decisione. Il controllo non ricodifica o elimina automaticamente dati scientifici.
 
 PDF mancanti impediscono la valutazione, mentre dati individuali non accessibili non costituiscono una nuova ragione di esclusione. Review e meta-eleggibilità restano valutate separatamente.
 

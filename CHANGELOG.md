@@ -1,3 +1,19 @@
+## 2026-11-28 - Recheck eligibility components and duplicate reviews before saving
+
+- Validate coded samples against full-text components before preparing coding or
+  building results. A removed component requires explicit reconciliation and
+  blocks the operation before saving; no sample or matrix is changed automatically.
+- Recheck duplicate decisions and reconstruct their clusters in memory before
+  registry promotion. Incomplete or changed pairs and stale proposals block
+  promotion before confirmation; the compact workflow also blocks unsaved edits.
+- Added isolated regression cases for both guards, allowed transitions, legacy
+  review workbooks and batches without manual pairs. Reuse existing validation
+  and prepared inputs; no new production files or scientific scoring rules.
+- All 1,012 checks passed without failures, warnings or skips; the October pilot
+  remains 14/14. Current metadata/review CSV/XLSX, 38 matrices, available pair Ns
+  and the manual backup remain equivalent; all 302 tracked scientific files
+  retain their prior checksums.
+
 ## 2026-11-27 - App 0.2.0 published and archived
 
 - Merged the reviewed app, manual and tutorials into `main`, published the HTML/PDF
