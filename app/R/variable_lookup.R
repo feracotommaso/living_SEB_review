@@ -23,16 +23,26 @@ variable_menu_lookup <- function(variables, effect_names, suffixes) {
   variants <- unique(unlist(lapply(suffixes$suffix,function(s)paste0(base,s))))
   variants <- setdiff(variants,base)
   # Pair names are canonical IDs joined by '_'; IDs may themselves contain '_'.
-  present <- variants[vapply(variants,function(v)any(startsWith(effect_names,paste0(v,'_'))|endsWith(effect_names,paste0('_',v))),logical(1))]
+  known <- c(base,variants)
+  present <- variants[vapply(variants,function(v) {
+    first <- effect_names[startsWith(effect_names,paste0(v,'_'))]
+    last <- effect_names[endsWith(effect_names,paste0('_',v))]
+    # Both complete IDs must resolve: task_socialengagementself is not
+    # evidence that socialengagementself exists as a separate domain measure.
+    partners <- c(substring(first,nchar(v)+2L),substr(last,1,nchar(last)-nchar(v)-1L))
+    any(partners %in% known)
+  },logical(1))]
   resolve_variable_lookup(c(base,present),variables,suffixes)
 }
 
-variable_search_choices <- function(variables) {
+variable_search_choices <- function(variables, alphabetical = FALSE) {
   # Shiny selectize searches names; submitted values remain exact canonical IDs.
   label <- variables$label
   if('synonyms'%in%names(variables)) {
     aliases <- ifelse(is.na(variables$synonyms),'',variables$synonyms)
     label <- ifelse(nzchar(aliases),paste0(label,' [',aliases,']'),label)
   }
-  stats::setNames(variables$column_name,label)
+  choices <- stats::setNames(variables$column_name,label)
+  if(alphabetical) choices <- choices[order(tolower(names(choices)), names(choices), method = "radix")]
+  choices
 }

@@ -11,20 +11,25 @@ server <- function(input, output, session) {
   study_info <- reactive({c("download_date", "doi", "year", "age_class", "paper_id",
     "matrix_id", "author_et_al", "n", "title", input$Moderators)})
   outlist <- reactive({
-    req(input$outcomeTopics)
-    variable_search_choices(varlist[varlist$Topic == input$outcomeTopics, ])
+    if (!isTruthy(input$outcomeTopics)) return(character())
+    variable_search_choices(varlist[varlist$Topic == input$outcomeTopics, ], alphabetical = TRUE)
   })
   output$dynamic_outcome_select <- renderUI({
-    selectInput("metaOutcomes", "Select the specific outcome:", choices = outlist(),
-                multiple = FALSE, selected = NULL)
+    selector <- selectInput("metaOutcomes", "Select the specific outcome:",
+      choices = c("Select an outcome" = "", outlist()), multiple = FALSE, selected = "")
+    if (isTruthy(input$outcomeTopics)) selector else shinyjs::disabled(selector)
   })
+  meta_has_outcome <- reactive({ isTruthy(input$outcomeTopics) && isTruthy(input$metaOutcomes) &&
+    input$metaOutcomes %in% unname(outlist()) })
+  output$meta_selection_ready <- reactive(meta_has_outcome())
+  outputOptions(output, "meta_selection_ready", suspendWhenHidden = FALSE)
   meta_selection <- reactive({
     list(outcome = input$metaOutcomes,
       ages = sort(unique(as.character(input$age_filter))),
       years = sort(unique(as.character(input$year_filter))))
   })
   dm <- reactive({
-    req(input$metaOutcomes)
+    req(meta_has_outcome())
     data <- combined_data
     if (length(input$age_filter)) data <- data[data$age_class %in% input$age_filter, ]
     if (length(input$year_filter)) data <- data[data$year %in% input$year_filter, ]
@@ -65,6 +70,7 @@ server <- function(input, output, session) {
     run
   })
   meta_current <- reactive({
+    validate(need(meta_has_outcome(), "Select an outcome for the current grouping."))
     validate(need(isTruthy(input$meta_analysis), "Run the meta-analysis for the current selection."))
     run <- metaAnalysis()
     validate(need(identical(run$selection, meta_selection()),
@@ -72,10 +78,11 @@ server <- function(input, output, session) {
     run
   })
   # Outputs stay empty until ready; instructions/errors are shown once in the status area.
-  meta_ready <- reactive({isTruthy(input$meta_analysis) &&
+  meta_ready <- reactive({meta_has_outcome() && isTruthy(input$meta_analysis) &&
     identical(metaAnalysis()$selection, meta_selection())})
   output$meta_run_status <- renderUI({
-    if (!isTruthy(input$meta_analysis)) return(helpText("Select an outcome and filters, then run the meta-analysis."))
+    if (!meta_has_outcome()) return(helpText("Select an outcome and, optionally, age/year filters to view the available data."))
+    if (!isTruthy(input$meta_analysis)) return(helpText("Check coverage, then open Meta results and run the meta-analysis."))
     run <- metaAnalysis()
     if (!identical(run$selection, meta_selection()))
       return(div(class = "alert alert-warning", "Selection changed. Results and report are unavailable until you run the meta-analysis again."))
@@ -83,13 +90,12 @@ server <- function(input, output, session) {
   })
   shinyjs::disable("meta_analysis")
   observe({
-    req(input$metaOutcomes)
-    shinyjs::toggleState("meta_analysis", condition = any(meta_coverage(dm(), pred_vars)$k >= 2))
+    shinyjs::toggleState("meta_analysis", condition = meta_has_outcome() && any(meta_coverage(dm(), pred_vars)$k >= 2))
   })
   shinyjs::disable("report")
   observe({
     valid <- FALSE
-    if (isTruthy(input$meta_analysis)) {
+    if (meta_has_outcome() && isTruthy(input$meta_analysis)) {
       run <- metaAnalysis()
       valid <- identical(run$selection, meta_selection()) && any(is.finite(run$metaRes$r))
     }

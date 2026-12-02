@@ -1,3 +1,18 @@
+## 2026-12-02 - App 0.3.1: simplified analysis entry and collapsible summaries
+
+- Replaced the broad outcome radio buttons with a dropdown; both outcome
+  selectors start empty and list their labels alphabetically. Keep the data and
+  analysis tabs hidden until selection, and clear the specific outcome when
+  changing its grouping.
+- Made both Results in brief panels native disclosure boxes, initially open.
+  Summary text, copying, complete HTML exports and estimation remain unchanged.
+- Sorted MetaSEM domain, facet, personality-trait and outcome menus alphabetically
+  by displayed labels, preserving canonical variable codes and search aliases.
+- Required both complete variable IDs when discovering measurement variants in
+  pair columns; task self-appraisals no longer create phantom domain variants.
+  Exposed the actual BESSI-based task measures in MetaSEM Outcomes, preserving
+  their Task labels and distinction between observer and self-appraisals.
+
 ## 2026-12-02 - App 0.3.0: concise result summaries
 
 - Added deterministic result summaries to correlation meta-analysis and MetaSEM,

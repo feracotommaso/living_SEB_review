@@ -2245,7 +2245,7 @@ vertical-align: -.125em;
 
 
 <p><a href="https://feracotommaso.github.io/living_SEB_review/shiny-app.html" class="btn btn-primary">Open the app</a> <a href="livingSEBapp_manual.pdf" class="btn btn-outline-secondary">Download PDF</a></p>
-<p><strong>Manual for app interface 0.3.0. Updated 2 December 2026.</strong> This date describes the manual, not the latest scientific database update.</p>
+<p><strong>Manual for app interface 0.3.1. Updated 2 December 2026.</strong> This date describes the manual, not the latest scientific database update.</p>
 <p>The Living SEB app helps you browse the curated literature and explore associations involving social, emotional and behavioral skills. The quantitative sections use the included correlation matrices; Review also includes papers retained only for the literature map. The app supports evidence mapping and exploratory synthesis. A dedicated meta-analysis may require additional searches, decisions about participant overlap and measurement, and a model tailored to the research question.</p>
 <section id="getting-started" class="level1">
 <h1>Getting started</h1>
@@ -2293,7 +2293,7 @@ vertical-align: -.125em;
 <section id="select-and-estimate" class="level2">
 <h2 class="anchored" data-anchor-id="select-and-estimate">Select and estimate</h2>
 <ol type="1">
-<li>Choose a <strong>broad outcome grouping</strong> and a <strong>specific outcome</strong> in the sidebar. You can restrict the data by age class and publication year.</li>
+<li>Choose a <strong>broad outcome grouping</strong> from the dropdown, then a <strong>specific outcome</strong> in the sidebar. Both menus list labels alphabetically and start empty. Age and publication-year filters are optional. Until an outcome is selected, the main panel shows only the selection prompt; the analysis tabs and data appear after selection. Changing the broad grouping clears the specific outcome.</li>
 <li>In <strong>Summary</strong>, inspect coverage by skill and the <strong>Included matrices</strong> table. Counts and reference Ns are displayed as whole numbers. <strong>Invalid values</strong> counts observed correlations that cannot be analyzed because r is non-finite or outside -1 &lt; r &lt; 1, or the reference N is non-finite or at most 3. Ordinary missing correlations are not counted. The CSV download retains source values and gives the reason in <code>analysis_status</code>. DOI links in the source table open the corresponding publications.</li>
 <li>Open <strong>Meta results</strong> and click <strong>Run the meta-analysis</strong>. A domain needs at least two usable matrices. A sparse or failed domain is reported separately, so other domains can still be estimated.</li>
 <li>Read the main table: <strong>r</strong>, <strong>95% CI (r)</strong>, <strong>p</strong>, <strong>Papers</strong>, <strong>Matrices (k)</strong> and <strong>Sum of reference Ns</strong>. The summary plot shows the correlations and confidence intervals.</li>
@@ -2302,6 +2302,7 @@ vertical-align: -.125em;
 </ol>
 <p>Changing the selected outcome or filters makes the previous results unavailable. Run the analysis again before interpreting or exporting them. <strong>Summary</strong> downloads always refer to the current selection; an <strong>HTML report</strong> is enabled only for a successfully estimated, current analysis.</p>
 <p><strong>Results in brief</strong> provides a deterministic summary of at most 100 words, with up to four prose sentences around a bullet list. Each estimable domain has its own bullet with the pooled correlation and 95% confidence interval. Interpretation uses unrounded confidence limits without ranking by significance. <strong>CI includes zero</strong> means the interval is compatible with zero and with nonzero associations; it does not establish an absent association. <strong>Copy summary</strong> retains the bullet list, and the HTML report includes the same content and layout. Long labels may use canonical codes to preserve every domain within the word limit.</p>
+<p>In both analysis sections, <strong>Results in brief</strong> starts expanded. Click its heading (or focus it and press Enter/Space) to collapse or reopen it, like <strong>Model details</strong>. Collapsing the box does not change results or the complete summary included in the HTML report.</p>
 </section>
 <section id="model" class="level2">
 <h2 class="anchored" data-anchor-id="model">Model</h2>
@@ -2318,7 +2319,7 @@ vertical-align: -.125em;
 <section id="select-variables-and-inspect-coverage" class="level2">
 <h2 class="anchored" data-anchor-id="select-variables-and-inspect-coverage">Select variables and inspect coverage</h2>
 <ol type="1">
-<li>Select SEB domains/facets, personality traits and outcomes. Optional age and year filters apply to this section independently of Meta-analysis.</li>
+<li>Select SEB domains/facets, personality traits and outcomes; all four menus list their labels alphabetically. Optional age and year filters apply to this section independently of Meta-analysis. Task-based measures, including task self-appraisals, are listed under <strong>Outcomes</strong>.</li>
 <li>Click <strong>Get info</strong>. Inspect the number of articles and matrices, <strong>Contributing matrices per correlation (k)</strong>, <strong>Sum of reference Ns per correlation</strong>, and <strong>Studies included</strong>.</li>
 <li>Expand <strong>Selected variable codes and matrix checks</strong> for the readable labels, codes and available-pair counts. Incomplete matrices retain their missing entries.</li>
 </ol>

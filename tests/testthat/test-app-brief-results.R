@@ -165,6 +165,16 @@ test_that('HTML reports render the exact chosen paragraph with escaped labels', 
     expect_match(paste(readLines(template,warn=FALSE),collapse='\n'),'else run$brief',fixed=TRUE)
 })
 
+test_that('both summary panels start expanded with native disclosure controls', {
+  for(id in c('copy_meta_brief','copy_sem_brief')) {
+    panel <- xml2::read_html(as.character(brief_panel(brief_result('Saved results.'),id)))
+    expect_length(xml2::xml_find_all(panel,'//details[@open]'),1L)
+    expect_identical(xml2::xml_text(xml2::xml_find_first(panel,'//details/summary')),'Results in brief')
+    expect_identical(xml2::xml_text(xml2::xml_find_first(panel,'//div[@class="brief-content"]/p')),'Saved results.')
+    expect_length(xml2::xml_find_all(panel,paste0('//details//button[@id="',id,'"]')),1L)
+  }
+})
+
 test_that('complex outcome selection updates only current summaries, without refitting', {
   suppressPackageStartupMessages({library(shiny); library(shinyjs); library(tidyverse)})
   app <- new.env()

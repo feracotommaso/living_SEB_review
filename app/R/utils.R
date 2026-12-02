@@ -511,9 +511,10 @@ brief_content <- function(summary) {
 }
 
 brief_panel <- function(summary, copy_id) {
-  shiny::div(class = "brief-summary", role = "region", `aria-label` = "Results in brief",
-    shiny::h4("Results in brief"), brief_content(summary),
-    shiny::actionButton(copy_id, "Copy summary", class = "btn-sm brief-copy"))
+  shiny::tags$details(class = "model-details brief-summary", open = NA,
+    shiny::tags$summary("Results in brief"),
+    shiny::div(class = "brief-summary-body", brief_content(summary),
+      shiny::actionButton(copy_id, "Copy summary", class = "btn-sm brief-copy")))
 }
 
 report_brief <- function(summary) {

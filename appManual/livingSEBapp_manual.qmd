@@ -41,7 +41,7 @@ format:
 [Download PDF](livingSEBapp_manual.pdf){.btn .btn-outline-secondary}
 :::
 
-**Manual for app interface 0.3.0. Updated 2 December 2026.** This date describes the manual, not the latest scientific database update.
+**Manual for app interface 0.3.1. Updated 2 December 2026.** This date describes the manual, not the latest scientific database update.
 
 The Living SEB app helps you browse the curated literature and explore associations involving social, emotional and behavioral skills. The quantitative sections use the included correlation matrices; Review also includes papers retained only for the literature map. The app supports evidence mapping and exploratory synthesis. A dedicated meta-analysis may require additional searches, decisions about participant overlap and measurement, and a model tailored to the research question.
 
@@ -67,7 +67,7 @@ This section fits one multilevel random-effects model for each of the five BESSI
 
 ## Select and estimate
 
-1. Choose a **broad outcome grouping** and a **specific outcome** in the sidebar. You can restrict the data by age class and publication year.
+1. Choose a **broad outcome grouping** from the dropdown, then a **specific outcome** in the sidebar. Both menus list labels alphabetically and start empty. Age and publication-year filters are optional. Until an outcome is selected, the main panel shows only the selection prompt; the analysis tabs and data appear after selection. Changing the broad grouping clears the specific outcome.
 2. In **Summary**, inspect coverage by skill and the **Included matrices** table. Counts and reference Ns are displayed as whole numbers. **Invalid values** counts observed correlations that cannot be analyzed because r is non-finite or outside -1 < r < 1, or the reference N is non-finite or at most 3. Ordinary missing correlations are not counted. The CSV download retains source values and gives the reason in `analysis_status`. DOI links in the source table open the corresponding publications.
 3. Open **Meta results** and click **Run the meta-analysis**. A domain needs at least two usable matrices. A sparse or failed domain is reported separately, so other domains can still be estimated.
 4. Read the main table: **r**, **95% CI (r)**, **p**, **Papers**, **Matrices (k)** and **Sum of reference Ns**. The summary plot shows the correlations and confidence intervals.
@@ -77,6 +77,8 @@ This section fits one multilevel random-effects model for each of the five BESSI
 Changing the selected outcome or filters makes the previous results unavailable. Run the analysis again before interpreting or exporting them. **Summary** downloads always refer to the current selection; an **HTML report** is enabled only for a successfully estimated, current analysis.
 
 **Results in brief** provides a deterministic summary of at most 100 words, with up to four prose sentences around a bullet list. Each estimable domain has its own bullet with the pooled correlation and 95% confidence interval. Interpretation uses unrounded confidence limits without ranking by significance. **CI includes zero** means the interval is compatible with zero and with nonzero associations; it does not establish an absent association. **Copy summary** retains the bullet list, and the HTML report includes the same content and layout. Long labels may use canonical codes to preserve every domain within the word limit.
+
+In both analysis sections, **Results in brief** starts expanded. Click its heading (or focus it and press Enter/Space) to collapse or reopen it, like **Model details**. Collapsing the box does not change results or the complete summary included in the HTML report.
 
 ## Model
 
@@ -96,7 +98,8 @@ This section fits a **one-stage meta-analytic SEM** directly to the contributing
 
 ## Select variables and inspect coverage
 
-1. Select SEB domains/facets, personality traits and outcomes. Optional age and year filters apply to this section independently of Meta-analysis.
+1. Select SEB domains/facets, personality traits and outcomes; all four menus list their labels alphabetically. Optional age and year filters apply to this section independently of Meta-analysis.
+   Task-based measures, including task self-appraisals, are listed under **Outcomes**.
 2. Click **Get info**. Inspect the number of articles and matrices, **Contributing matrices per correlation (k)**, **Sum of reference Ns per correlation**, and **Studies included**.
 3. Expand **Selected variable codes and matrix checks** for the readable labels, codes and available-pair counts. Incomplete matrices retain their missing entries.
 

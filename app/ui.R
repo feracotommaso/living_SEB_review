@@ -14,6 +14,9 @@ library(RefManageR)
 library(stringdist)
 
 # UI ####
+meta_outcome_groups <- unique(varlist$Topic[!is.na(varlist$Topic) &
+  !varlist$Topic %in% c("SKILLS", "BESSI-based SEB skills")])
+meta_outcome_groups <- meta_outcome_groups[order(tolower(meta_outcome_groups), meta_outcome_groups, method = "radix")]
 ui <- navbarPage(
   header = tagList(
     useShinyjs(),
@@ -33,8 +36,10 @@ ui <- navbarPage(
     .model-details > summary small { margin-left:auto; color:#586571; font-weight:400; }
     .model-details-body { padding:0 14px 10px; overflow-x:auto; }
     .citation-code pre { white-space:pre-wrap; overflow-wrap:anywhere; word-break:normal; }
-    .brief-summary { margin:16px 0; padding:14px 18px; border-left:4px solid #517c9c;
+    .brief-summary { margin:16px 0; padding:0; border-left:4px solid #517c9c;
       background:#f3f7fa; border-radius:4px; max-width:1100px; }
+    .brief-summary > summary { background:#f3f7fa; }
+    .brief-summary-body { padding:14px 18px; }
     .brief-summary p { line-height:1.6; }
     .brief-summary li { margin-bottom:6px; overflow-wrap:anywhere; }
     #revTable td:first-child > a { white-space:nowrap; font-weight:600; text-decoration:underline; }
@@ -139,8 +144,8 @@ ui <- navbarPage(
 ### .a vars selection ####
     sidebarLayout(
       sidebarPanel(h3("Select the outcome of interest"),
-                   radioButtons("outcomeTopics", "Select the broad outcome grouping:",
-                               unique(c(varlist$Topic[!varlist$Topic %in% c("SKILLS", "BESSI-based SEB skills")])), selected = if ("Education" %in% varlist$Topic) "Education" else "SCHOOL" ),
+                   selectInput("outcomeTopics", "Select the broad outcome grouping:",
+                               choices = c("Select a grouping" = "", meta_outcome_groups), selected = ""),
                    uiOutput("dynamic_outcome_select"),
                    selectInput("age_filter","Filter by age",
                                choices = unique(combined_data$age_class),
@@ -154,7 +159,8 @@ ui <- navbarPage(
       ),
       mainPanel(
         uiOutput("meta_run_status"),
-        tabsetPanel(
+        conditionalPanel(condition = "output.meta_selection_ready === true",
+          tabsetPanel(
           tabPanel(
             "Summary",
             h4("Coverage by skill"),
@@ -204,6 +210,7 @@ ui <- navbarPage(
             br(),
             downloadButton("report", "Generate a brief report of the results")
           )
+          )
         )
       )
     )
@@ -218,16 +225,17 @@ ui <- navbarPage(
     sidebarLayout(
       sidebarPanel(h3("Select the variables of interest"),
                    selectInput("SEBdomains", "SEB domains:",
-                               variable_search_choices(varlist[varlist$broad == "BESSI",]),
+                               variable_search_choices(varlist[varlist$broad == "BESSI",], alphabetical = TRUE),
                                multiple = TRUE ),
                    selectInput("SEBfacets", "SEB facets:",
-                               variable_search_choices(varlist[varlist$broad == "BESSI_facet",]),
+                               variable_search_choices(varlist[varlist$broad == "BESSI_facet",], alphabetical = TRUE),
                                multiple = TRUE ),
                    selectInput("PersonalityTraits", "Personality traits:",
-                               variable_search_choices(varlist[varlist$broad == "BIGFIVE",]),
+                               variable_search_choices(varlist[varlist$broad == "BIGFIVE",], alphabetical = TRUE),
                                multiple = TRUE ),
                    selectInput("Outcomes", "Outcomes:",
-                               variable_search_choices(varlist[!(varlist$Topic %in% c("SKILLS", "TRAITS", "BESSI-based SEB skills", "Personality traits")),]),
+                               variable_search_choices(varlist[!(varlist$Topic %in% c("SKILLS", "TRAITS", "BESSI-based SEB skills", "Personality traits")) |
+                                 varlist$broad == "BESSI-based tasks",], alphabetical = TRUE),
                                multiple = TRUE ),
                    selectInput("age_filter_masem","Filter by age",
                                choices = unique(combined_data$age_class),

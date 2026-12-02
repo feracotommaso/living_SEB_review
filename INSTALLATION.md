@@ -47,9 +47,11 @@ are retained under Git-ignored `archive_local/metasem_version_check_2026_11_26/`
 
 ## App release
 
-App interface **0.3.0** adds bounded result summaries with domain bullets and
-outcome/factor selection for complex MetaSEM models. It retains the estimation
-settings documented above. Its manual was updated on 2 December 2026.
+App interface **0.3.1** refines the result summaries introduced in 0.3.0 with
+initially open disclosure boxes, alphabetized selectors and an empty initial
+outcome selection. Task self-appraisals are correctly listed as task outcomes.
+It retains the estimation settings documented above. Its manual was updated on
+2 December 2026.
 
 The published [Living SEB App 0.2.0 release](https://github.com/feracotommaso/living_SEB_review/releases/tag/app-v0.2.0)
 records deployed commit `bbfe33d` (27 November 2026), with the updated Pages
