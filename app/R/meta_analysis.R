@@ -119,3 +119,34 @@ meta_forest_plot <- function(model, skill) {
   metafor::forest(model, slab = rows, atransf = metafor::transf.ztor,
     xlab = "Correlation (r; Fisher z axis)", main = skill)
 }
+# All estimable domains are included in canonical order, never ranked by p or r.
+meta_brief <- function(run) {
+  results <- run$metaRes
+  valid <- is.finite(results$r) & is.finite(results$rcil) & is.finite(results$rciu)
+  estimated <- results[valid, , drop = FALSE]
+  if (!nrow(estimated)) return(brief_result(
+    "No pooled association could be estimated for this selection; inspect coverage and model diagnostics.", "unavailable"))
+  used <- run$used_data
+  outcome <- brief_label(run$selection$outcome, run$labels)
+  scope <- sprintf("Pooled correlations with %s (%d articles; %d matrices):",
+    outcome, length(unique(used$paper_id)), length(unique(used$matrix_id)))
+  make_bullets <- function(codes = FALSE) vapply(seq_len(nrow(estimated)), function(i) {
+    x <- estimated[i, ]
+    direction <- brief_direction(x$rcil, x$rciu)
+    if (direction == "uncertain") direction <- "CI includes zero"
+    sprintf("%s: %s, r=%s, 95%% CI [%s, %s]", if(codes) x$skill else brief_label(x$skill, run$labels),
+      direction, brief_number(x$r), brief_number(x$rcil), brief_number(x$rciu))
+  }, character(1))
+  concerns <- character()
+  if (any(!valid)) concerns <- c(concerns, "some skills were not estimable")
+  if (any(estimated$k < 3)) concerns <- c(concerns, "few contributing matrices for some estimates")
+  if (any(estimated$status == "Estimated with warning")) concerns <- c(concerns, "model warnings require review")
+  caveat <- if(length(concerns)) paste0(paste(concerns, collapse = "; "), ".") else character()
+  if(length(caveat)) substr(caveat,1,1) <- toupper(substr(caveat,1,1))
+  intervals <- is.finite(estimated$rpil) & is.finite(estimated$rpiu)
+  crossing <- intervals & estimated$rpil <= 0 & estimated$rpiu >= 0
+  variability <- if (any(crossing)) sprintf("Prediction intervals include zero for %d skills.", sum(crossing)) else character()
+  bullets <- make_bullets()
+  if (brief_words(c(scope, bullets, caveat, variability)) + length(bullets) > 100L) bullets <- make_bullets(codes = TRUE)
+  brief_list(scope, bullets, c(caveat, variability))
+}

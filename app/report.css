@@ -5,3 +5,6 @@
 .report-table caption { text-align: left; padding: 8px 0; color: #555; }
 details { border: 1px solid #ccd4dc; border-radius: 5px; padding: 12px; margin: 1em 0; }
 summary { cursor: pointer; font-weight: bold; }
+#results-in-brief { padding: 12px 18px; border-left: 4px solid #517c9c; background: #f3f7fa; margin: 1em 0; }
+#results-in-brief p { line-height: 1.6; }
+#results-in-brief li { margin-bottom: 6px; overflow-wrap: anywhere; }

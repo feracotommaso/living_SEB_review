@@ -171,9 +171,14 @@ test_that('data changes invalidate both stages while syntax changes only invalid
     session$setInputs(SEBdomains='selfmanagement',PersonalityTraits='conscientiousness',Outcomes='academicachievement',
       auto_saturate=TRUE,lavmodel=fixture$syntax,k_info=1,s1_matrix=1,fitSEM=1)
     expect_true(sem_current()$ok)
+    original_model <- sem_current()$model
+    expect_lte(brief_words(sem_brief_current()$text),100L)
+    session$setInputs(sem_brief_outcome='academicachievement')
+    expect_identical(sem_current()$model,original_model)
     saved <- pooled_current()$matrix
     session$setInputs(lavmodel='academicachievement ~ b*selfmanagement + conscientiousness')
     expect_false(sem_ready())
+    expect_error(sem_brief_current(),class='shiny.silent.error')
     expect_true(pooled_ready())
     expect_error(output$SEMresults,class='shiny.silent.error')
     expect_error(sem_current(),'Model syntax')

@@ -111,6 +111,8 @@ server <- function(input, output, session) {
     table <- DT::formatRound(table, c("Papers", "Matrices (k)", "Sum of reference Ns"), digits = 0, mark = "")
     DT::formatStyle(table, names(data), minWidth = "75px", whiteSpace = "nowrap")
   }, server = FALSE)
+  meta_brief_current <- reactive({ req(meta_ready()); meta_brief(meta_current()) })
+  output$meta_brief_ui <- renderUI({ brief_panel(meta_brief_current(), "copy_meta_brief") })
   output$meta_messages <- renderUI({
     req(meta_ready())
     run <- meta_current()
@@ -142,6 +144,7 @@ server <- function(input, output, session) {
   # The report receives the saved run, never a mixture of old results and new inputs.
   output$report <- downloadHandler(filename = "report_meta.html", content = function(file) {
     run <- meta_current()
+    run$brief <- meta_brief_current()
     validate(need(nrow(run$used_data) > 0, "No estimated model is available for this report."))
     report_dir <- tempfile("meta_report_")
     dir.create(report_dir)
@@ -348,6 +351,24 @@ server <- function(input, output, session) {
     tableOutput("fit_table")
   })
   output$fit_table <- renderTable({req(sem_ready()); masem_fit_table(sem_current())}, digits = 3)
+  output$sem_brief_focus_ui <- renderUI({
+    req(sem_ready())
+    run <- sem_current()
+    scope <- masem_brief_scope(run)
+    if (!scope$complex) return(NULL)
+    choices <- stats::setNames(scope$outcomes, vapply(scope$outcomes, function(code) {
+      label <- run$labels[code]
+      if (is.na(label)) code else paste0(label, " (", code, ")")
+    }, character(1)))
+    tagList(selectInput("sem_brief_outcome", "Outcome or factor to summarize",
+      choices = c("Overall model — choose a focus" = "", choices), selected = "", selectize = FALSE),
+      helpText("Choose a focus for complex models. This updates only the paragraph and report; it does not refit the model. All fitted coefficients remain below."))
+  })
+  sem_brief_current <- reactive({
+    req(sem_ready())
+    masem_brief(sem_current(), input$sem_brief_outcome)
+  })
+  output$sem_brief_ui <- renderUI({ brief_panel(sem_brief_current(), "copy_sem_brief") })
   output$SEMresults <- renderTable({req(sem_ready()); masem_parameters(sem_current())})
   output$SEMdetails <- renderTable({req(sem_ready()); masem_parameters(sem_current(), details = TRUE)})
   output$R2_table <- renderTable({req(sem_ready()); masem_r2(sem_current())}, digits = 3)
@@ -367,6 +388,7 @@ server <- function(input, output, session) {
     content = function(file) masem_export_zip(export_masem_data(), file), contentType = "application/zip")
   output$report_masem <- downloadHandler(filename = "report_masem.html", content = function(file) {
     run <- sem_current()
+    run$brief <- sem_brief_current()
     run$pooled <- tryCatch(pooled_current(), error = function(e) NULL)
     folder <- tempfile("masem_report_"); dir.create(folder)
     bib <- file.path(folder, "references.bib")

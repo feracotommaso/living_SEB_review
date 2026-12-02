@@ -41,7 +41,7 @@ format:
 [Download PDF](livingSEBapp_manual.pdf){.btn .btn-outline-secondary}
 :::
 
-**Manual for app interface 0.2.0. Updated 27 November 2026.** This date describes the manual, not the latest scientific database update.
+**Manual for app interface 0.3.0. Updated 2 December 2026.** This date describes the manual, not the latest scientific database update.
 
 The Living SEB app helps you browse the curated literature and explore associations involving social, emotional and behavioral skills. The quantitative sections use the included correlation matrices; Review also includes papers retained only for the literature map. The app supports evidence mapping and exploratory synthesis. A dedicated meta-analysis may require additional searches, decisions about participant overlap and measurement, and a model tailored to the research question.
 
@@ -75,6 +75,8 @@ This section fits one multilevel random-effects model for each of the five BESSI
 6. Open **Forest plots** and choose a domain to inspect the contributing estimates, labeled by authors, year and matrix code. Values are labeled as r along a Fisher-z plotting axis.
 
 Changing the selected outcome or filters makes the previous results unavailable. Run the analysis again before interpreting or exporting them. **Summary** downloads always refer to the current selection; an **HTML report** is enabled only for a successfully estimated, current analysis.
+
+**Results in brief** provides a deterministic summary of at most 100 words, with up to four prose sentences around a bullet list. Each estimable domain has its own bullet with the pooled correlation and 95% confidence interval. Interpretation uses unrounded confidence limits without ranking by significance. **CI includes zero** means the interval is compatible with zero and with nonzero associations; it does not establish an absent association. **Copy summary** retains the bullet list, and the HTML report includes the same content and layout. Long labels may use canonical codes to preserve every domain within the word limit.
 
 ## Model
 
@@ -124,6 +126,7 @@ Click **Fit the specified SEM model**. The current one-stage settings are `RE.ty
 
 ## Read the results
 
+- **Results in brief** follows the same 100-word limit, with up to four prose sentences around a bullet list. A model is considered complex when its entered syntax has more than three relationships (regressions, loadings or covariances) or more than one outcome/factor. Choose an **Outcome or factor to summarize**, or retain the overall-model summary. Changing this choice updates the summary and HTML report without refitting. Focused summaries group estimated paths into positive intervals, negative intervals and **CI includes zero**, naming the corresponding predictors/indicators in parentheses and distinguishing parameter types. Zero-including intervals do not establish null associations. Fixed paths remain in the syntax. Very large models retain every direction count, use canonical codes if needed and explicitly indicate omitted names with **+N more**, in syntax order without selection by significance or magnitude. Saturated-model limitations, applicable R² and fixed-zero heterogeneity remain explicit.
 - **Model fit** reports optimizer status and relevant warnings. A solution that fails the app's convergence/uncertainty checks does not enable the estimates or report.
 - For a **saturated model (df = 0)**, global fit indices are not informative. Otherwise, the fit table shows chi-square, df, p, CFI, TLI, RMSEA and SRMR. Turning off automatic covariances does not by itself guarantee positive degrees of freedom or an identified model.
 - **Model estimates** lists free parameters with estimate, 95% CI and p. Expand **Model details** for SE and z. Fixed coefficients remain visible in the syntax. Regression coefficients, factor loadings, covariances and variances are different quantities; they are not all Pearson correlations. No path-specific heterogeneity column is reported for this zero-heterogeneity model.

@@ -71,6 +71,10 @@ cat("```text\n",run$syntax,"\n```\n",sep="")
 
 # Model results
 
+```{r brief, results='asis'}
+report_brief(if(is.null(run$brief)) masem_brief(run) else run$brief)
+```
+
 ```{r diagnostics,results='asis'}
 for(note in run$diagnostics) cat("\n\n",note,"\n",sep="")
 if(isTRUE(run$summary$ChiDoF==0)) {

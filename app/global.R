@@ -1,5 +1,5 @@
 # GLOBAL VARIABLES
-app_version <- "0.2.0"
+app_version <- "0.3.0"
 manual_html_url <- "https://feracotommaso.github.io/living_SEB_review/appManual/livingSEBapp_manual.html"
 manual_pdf_url <- "https://feracotommaso.github.io/living_SEB_review/appManual/livingSEBapp_manual.pdf"
 # Local checkouts show the newly rendered manual; standalone deployments use Pages.

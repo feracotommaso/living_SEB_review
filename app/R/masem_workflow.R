@@ -203,3 +203,106 @@ masem_export_zip <- function(data, file) {
   writeLines(enc2utf8(text), settings, useBytes = TRUE)
   zip::zip(file, files = c(files, settings), mode = "cherry-pick")
 }
+# Narrative scope follows the user's syntax, excluding app-added covariances.
+masem_brief_scope <- function(run) {
+  parsed <- lavaan::lavParseModelString(run$user_model, as.data.frame = TRUE)
+  paths <- parsed[parsed$op %in% c("~", "=~", "~~") & parsed$lhs != parsed$rhs, , drop = FALSE]
+  outcomes <- unique(paths$lhs[paths$op %in% c("~", "=~")])
+  if (!length(outcomes)) outcomes <- unique(c(paths$lhs, paths$rhs))
+  list(paths = paths, outcomes = outcomes,
+    complex = nrow(paths) > 3L || length(outcomes) > 1L)
+}
+
+masem_brief <- function(run, outcome = "") {
+  if (!isTRUE(run$ok)) return(brief_result(
+    "The model did not yield a validated solution; interpretation is unavailable until convergence and uncertainty checks pass.", "unavailable"))
+  S <- run$model$mx.fit$Smatrix$result
+  if (any(!is.finite(S)) || any(diag(S) < 0)) return(brief_result(
+    "The solution has invalid or negative residual variances; inspect model diagnostics before interpreting coefficients or explained variance.", "inadmissible"))
+  A <- run$model$mx.fit$Amatrix$result
+  total <- tryCatch({ inverse <- solve(diag(nrow(A)) - A); diag(inverse %*% S %*% t(inverse)) }, error = function(e) NA_real_)
+  if (any(!is.finite(total)) || any(total <= 0)) return(brief_result(
+    "The solution has invalid model-implied variances; inspect the retained estimates and diagnostics before interpretation.", "inadmissible"))
+  scope <- masem_brief_scope(run)
+  if (!length(outcome) || is.na(outcome) || !outcome %in% scope$outcomes) outcome <- ""
+  # Simple models summarize all user-specified paths; complex ones require focus.
+  focus <- if(scope$complex) outcome else ""
+  data <- run$data
+  context <- sprintf("The fitted model uses %d articles and %d matrices.",
+    length(unique(data$basic_info$paper_id)), nrow(data$basic_info))
+  caveat <- "Between-study heterogeneity is fixed at zero."
+  if (any(data$pairs$k < 3)) caveat <- "Pair coverage is sparse; between-study heterogeneity is fixed at zero."
+  if (length(run$diagnostics) > 1L) caveat <- sub(".$", "; review model warnings.", caveat)
+  if (scope$complex && !nzchar(focus)) return(brief_result(c(context,
+    "Select an outcome or factor to summarize its associations.",
+    caveat, if(isTRUE(run$summary$ChiDoF == 0)) "The model is saturated, so global fit cannot assess adequacy." else "Full parameter estimates and fit indices are available below."),
+    focus = "", complex = TRUE))
+  paths <- scope$paths
+  if (nzchar(focus)) paths <- paths[(paths$op %in% c("~", "=~") & paths$lhs == focus) |
+    (paths$op == "~~" & (paths$lhs == focus | paths$rhs == focus)), , drop = FALSE]
+  parameters <- run$summary$parameters
+  items <- lapply(seq_len(nrow(paths)), function(i) {
+    p <- paths[i, ]
+    row <- if(p$op == "=~") p$rhs else p$lhs
+    col <- if(p$op == "=~") p$lhs else p$rhs
+    matrix <- if(p$op == "~~") "S0" else "A0"
+    match <- which(parameters$matrix == matrix & parameters$row == row & parameters$col == col)
+    if(!length(match) && p$op == "~~") match <- which(parameters$matrix == matrix & parameters$row == col & parameters$col == row)
+    if(!length(match)) return(NULL) # Fixed paths remain in syntax, not described as estimates.
+    x <- parameters[match[1], ]
+    if(!all(is.finite(c(x$Estimate, x$`Std.Error`)))) return(NULL)
+    lower <- x$Estimate - 1.96*x$`Std.Error`; upper <- x$Estimate + 1.96*x$`Std.Error`
+    relation <- if(p$op == "=~") "loading" else if(p$op == "~~") "covariance" else "conditional association"
+    list(estimate = x$Estimate, lower = lower, upper = upper,
+      direction = brief_direction(lower, upper), relation = relation,
+      lhs = p$lhs, rhs = p$rhs, op = p$op)
+  })
+  items <- Filter(Negate(is.null), items)
+  r2 <- tryCatch(masem_r2(run),error=function(e)NULL)
+  r2_note <- character()
+  if(!is.null(r2) && nrow(r2)) {
+    if(nzchar(focus)) r2 <- r2[r2$Variable == if(focus %in% names(run$labels)) unname(run$labels[focus]) else focus,,drop=FALSE]
+    else if(nrow(r2) > 1L) r2 <- r2[FALSE,]
+    if(nrow(r2) == 1L && is.finite(r2$R2) && r2$R2>=0 && r2$R2<=1 && !nzchar(r2$Note))
+      r2_note <- sprintf("R² = %.1f%%",100*r2$R2)
+    else if(any(is.finite(r2$R2) & (r2$R2<0 | r2$R2>1)))
+      return(brief_result("Explained variance is outside its admissible range; inspect the retained estimates and diagnostics before interpretation.","inadmissible",focus,scope$complex))
+  }
+  fit <- if(isTRUE(run$summary$ChiDoF == 0)) "global fit is uninformative for this saturated model (df = 0)" else {
+    values <- c(CFI=run$summary$CFI,RMSEA=run$summary$RMSEA)
+    if(length(values)==2L && all(is.finite(values))) paste0("CFI=",brief_number(values[1])," and RMSEA=",brief_number(values[2])) else "inspect the global fit indices below"
+  }
+  fit <- paste0(paste(c(r2_note,fit),collapse="; "),".")
+  substr(fit, 1, 1) <- toupper(substr(fit, 1, 1))
+  if (!length(items)) return(brief_result(c(
+    "No free path estimates are available; fixed terms remain in the model syntax.", fit, caveat), focus=focus, complex=scope$complex))
+  name_focus <- if(nzchar(focus)) focus else if(length(scope$outcomes)==1L) scope$outcomes[1] else ""
+  types <- unique(vapply(items, `[[`, character(1), "relation"))
+  heading <- if(length(types)==1L) paste0(types,"s") else "estimated paths"
+  before <- paste0(if(nzchar(name_focus)) paste0("For ",brief_label(name_focus,run$labels),", ") else "In the specified model, ",
+    heading, " grouped by 95% confidence interval:")
+  directions <- vapply(items, `[[`, character(1), "direction")
+  make_bullets <- function(codes=FALSE, limit=Inf) {
+    name <- function(x) if(codes) x else brief_label(x,run$labels)
+    entry <- function(x) {
+      # For a chosen outcome/factor, name its predictors/indicators once.
+      value <- if(x$lhs==name_focus) name(x$rhs) else if(x$op=="~~" && x$rhs==name_focus) name(x$lhs) else
+        paste(name(x$lhs), x$op, name(x$rhs))
+      if(length(types)>1L) paste0(x$relation, ": ",value) else value
+    }
+    vapply(c(positive="Positive",negative="Negative",uncertain="CI includes zero"), function(label) {
+      direction <- c(Positive="positive",Negative="negative",`CI includes zero`="uncertain")[[label]]
+      group <- items[directions==direction]
+      count <- length(group)
+      if(!count) return(paste0(label,": 0"))
+      shown <- head(group, min(count,limit))
+      names <- vapply(shown,entry,character(1))
+      if(length(shown)<count) names <- c(names,paste0("+",count-length(shown)," more"))
+      paste0(label,": ",count," (",paste(names,collapse="; "),")")
+    }, character(1), USE.NAMES=FALSE)
+  }
+  bullets <- make_bullets()
+  if(brief_words(c(before,bullets,fit,caveat))+3L>100L) bullets <- make_bullets(codes=TRUE)
+  if(brief_words(c(before,bullets,fit,caveat))+3L>100L) bullets <- make_bullets(codes=TRUE,limit=3L)
+  brief_list(before,bullets,c(fit,caveat),focus=focus,complex=scope$complex)
+}

@@ -2245,7 +2245,7 @@ vertical-align: -.125em;
 
 
 <p><a href="https://feracotommaso.github.io/living_SEB_review/shiny-app.html" class="btn btn-primary">Open the app</a> <a href="livingSEBapp_manual.pdf" class="btn btn-outline-secondary">Download PDF</a></p>
-<p><strong>Manual for app interface 0.2.0. Updated 27 November 2026.</strong> This date describes the manual, not the latest scientific database update.</p>
+<p><strong>Manual for app interface 0.3.0. Updated 2 December 2026.</strong> This date describes the manual, not the latest scientific database update.</p>
 <p>The Living SEB app helps you browse the curated literature and explore associations involving social, emotional and behavioral skills. The quantitative sections use the included correlation matrices; Review also includes papers retained only for the literature map. The app supports evidence mapping and exploratory synthesis. A dedicated meta-analysis may require additional searches, decisions about participant overlap and measurement, and a model tailored to the research question.</p>
 <section id="getting-started" class="level1">
 <h1>Getting started</h1>
@@ -2301,6 +2301,7 @@ vertical-align: -.125em;
 <li>Open <strong>Forest plots</strong> and choose a domain to inspect the contributing estimates, labeled by authors, year and matrix code. Values are labeled as r along a Fisher-z plotting axis.</li>
 </ol>
 <p>Changing the selected outcome or filters makes the previous results unavailable. Run the analysis again before interpreting or exporting them. <strong>Summary</strong> downloads always refer to the current selection; an <strong>HTML report</strong> is enabled only for a successfully estimated, current analysis.</p>
+<p><strong>Results in brief</strong> provides a deterministic summary of at most 100 words, with up to four prose sentences around a bullet list. Each estimable domain has its own bullet with the pooled correlation and 95% confidence interval. Interpretation uses unrounded confidence limits without ranking by significance. <strong>CI includes zero</strong> means the interval is compatible with zero and with nonzero associations; it does not establish an absent association. <strong>Copy summary</strong> retains the bullet list, and the HTML report includes the same content and layout. Long labels may use canonical codes to preserve every domain within the word limit.</p>
 </section>
 <section id="model" class="level2">
 <h2 class="anchored" data-anchor-id="model">Model</h2>
@@ -2343,6 +2344,7 @@ vertical-align: -.125em;
 <section id="read-the-results" class="level2">
 <h2 class="anchored" data-anchor-id="read-the-results">Read the results</h2>
 <ul>
+<li><strong>Results in brief</strong> follows the same 100-word limit, with up to four prose sentences around a bullet list. A model is considered complex when its entered syntax has more than three relationships (regressions, loadings or covariances) or more than one outcome/factor. Choose an <strong>Outcome or factor to summarize</strong>, or retain the overall-model summary. Changing this choice updates the summary and HTML report without refitting. Focused summaries group estimated paths into positive intervals, negative intervals and <strong>CI includes zero</strong>, naming the corresponding predictors/indicators in parentheses and distinguishing parameter types. Zero-including intervals do not establish null associations. Fixed paths remain in the syntax. Very large models retain every direction count, use canonical codes if needed and explicitly indicate omitted names with <strong>+N more</strong>, in syntax order without selection by significance or magnitude. Saturated-model limitations, applicable R² and fixed-zero heterogeneity remain explicit.</li>
 <li><strong>Model fit</strong> reports optimizer status and relevant warnings. A solution that fails the app’s convergence/uncertainty checks does not enable the estimates or report.</li>
 <li>For a <strong>saturated model (df = 0)</strong>, global fit indices are not informative. Otherwise, the fit table shows chi-square, df, p, CFI, TLI, RMSEA and SRMR. Turning off automatic covariances does not by itself guarantee positive degrees of freedom or an identified model.</li>
 <li><strong>Model estimates</strong> lists free parameters with estimate, 95% CI and p. Expand <strong>Model details</strong> for SE and z. Fixed coefficients remain visible in the syntax. Regression coefficients, factor loadings, covariances and variances are different quantities; they are not all Pearson correlations. No path-specific heterogeneity column is reported for this zero-heterogeneity model.</li>

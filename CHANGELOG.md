@@ -1,3 +1,18 @@
+## 2026-12-02 - App 0.3.0: concise result summaries
+
+- Added deterministic result summaries to correlation meta-analysis and MetaSEM,
+  capped at 100 words, with up to four prose sentences around bullet lists,
+  copying and identical HTML exports. Correlation models list each domain;
+  focused MetaSEM summaries name predictors/indicators by interval direction.
+- Complex MetaSEM models offer an outcome/factor selector without refitting;
+  larger path sets retain all group counts and disclose shortened name lists
+  without ranking by significance. Removed the generic non-causality sentences
+  and replaced ambiguous uncertainty labels with explicit zero-including CIs.
+- Interpretations retain uncertainty, parameter types, fixed heterogeneity and
+  saturated-model limitations, and follow existing validity/freshness guards.
+- No model settings, source data or estimates changed. Validated both analysis
+  workflows, including a 150-path model, stale selections, copying and HTML exports.
+
 ## 2026-12-02 - November release metadata
 
 - Added `.zenodo.json` with the approved November release title, version 2026.11

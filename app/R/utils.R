@@ -451,3 +451,72 @@ generateBib <- function(bibAll = bibAll, data = NULL, review = NULL) {
   if (!length(entries)) return(bibAll[FALSE])
   do.call(c, entries)
 }
+# Short, deterministic interpretations shared by the UI and downloaded reports.
+brief_words <- function(text) {
+  text <- trimws(paste(text, collapse = " "))
+  if (!nzchar(text)) return(0L)
+  length(strsplit(text, "[[:space:]]+")[[1]])
+}
+
+brief_label <- function(code, labels, max_words = 3L) {
+  value <- unname(labels[code])
+  if (!length(value) || is.na(value) || !nzchar(value)) value <- code
+  value <- trimws(gsub("[.!?[:space:]]+", " ", value))
+  words <- strsplit(value, "[[:space:]]+")[[1]]
+  if (length(words) > max_words) value <- paste0(paste(head(words, max_words), collapse = " "), "… (", code, ")")
+  value
+}
+
+brief_number <- function(value) {
+  if (!is.finite(value)) return("unavailable")
+  if (value != 0 && abs(value) < .0005) return(formatC(value, digits = 2, format = "e"))
+  formatC(value, digits = 3, format = "f")
+}
+
+brief_direction <- function(lower, upper) {
+  if (!all(is.finite(c(lower, upper)))) return("unavailable")
+  if (lower > 0) "positive" else if (upper < 0) "negative" else "uncertain"
+}
+
+brief_result <- function(sentences, kind = "results", focus = "", complex = FALSE) {
+  sentences <- trimws(gsub("[[:space:]]+", " ", sentences))
+  sentences <- sentences[!is.na(sentences) & nzchar(sentences)]
+  # Retain whole sentences, never cut an interpretation or confidence interval.
+  kept <- character()
+  for (sentence in sentences) {
+    if (length(kept) == 4L) break
+    if (brief_words(c(kept, sentence)) <= 100L) kept <- c(kept, sentence)
+  }
+  if (!length(kept)) kept <- "A concise interpretation is unavailable; inspect the estimates and diagnostics below."
+  list(text = paste(kept, collapse = " "), sentences = kept,
+    word_count = brief_words(kept), kind = kind, focus = focus, complex = complex)
+}
+
+brief_list <- function(before, bullets, after = character(), kind = "results", focus = "", complex = FALSE) {
+  prose <- function(x) trimws(gsub("[[:space:]]+", " ", x[nzchar(x)]))
+  before <- prose(before); bullets <- prose(bullets); after <- prose(after)
+  blocks <- c(paste(before, collapse = " "), paste(paste0("- ", bullets), collapse = "\n"), paste(after, collapse = " "))
+  text <- paste(blocks[nzchar(blocks)], collapse = "\n\n")
+  stopifnot(brief_words(text) <= 100L, length(c(before, after)) <= 4L)
+  list(text = text, before = before, bullets = bullets, after = after,
+    sentences = c(before, after), word_count = brief_words(text), kind = kind, focus = focus, complex = complex)
+}
+
+# The UI and HTML report share the same semantic paragraphs and bullet list.
+brief_content <- function(summary) {
+  shiny::div(class = "brief-content", if (is.null(summary$bullets)) shiny::p(summary$text) else
+    shiny::tagList(if(length(summary$before)) shiny::p(paste(summary$before, collapse = " ")),
+      shiny::tags$ul(lapply(summary$bullets, shiny::tags$li)),
+      if(length(summary$after)) shiny::p(paste(summary$after, collapse = " "))))
+}
+
+brief_panel <- function(summary, copy_id) {
+  shiny::div(class = "brief-summary", role = "region", `aria-label` = "Results in brief",
+    shiny::h4("Results in brief"), brief_content(summary),
+    shiny::actionButton(copy_id, "Copy summary", class = "btn-sm brief-copy"))
+}
+
+report_brief <- function(summary) {
+  cat('<section id="results-in-brief"><h2>Results in brief</h2>',
+    as.character(brief_content(summary)), '</section>\n', sep = "")
+}

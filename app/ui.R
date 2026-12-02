@@ -17,6 +17,7 @@ library(stringdist)
 ui <- navbarPage(
   header = tagList(
     useShinyjs(),
+    tags$script(src = "brief.js"),
     tags$style(HTML("
     .home-cta { display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
     .home-cta .btn { width:auto; }   /* don't stretch */
@@ -32,6 +33,10 @@ ui <- navbarPage(
     .model-details > summary small { margin-left:auto; color:#586571; font-weight:400; }
     .model-details-body { padding:0 14px 10px; overflow-x:auto; }
     .citation-code pre { white-space:pre-wrap; overflow-wrap:anywhere; word-break:normal; }
+    .brief-summary { margin:16px 0; padding:14px 18px; border-left:4px solid #517c9c;
+      background:#f3f7fa; border-radius:4px; max-width:1100px; }
+    .brief-summary p { line-height:1.6; }
+    .brief-summary li { margin-bottom:6px; overflow-wrap:anywhere; }
     #revTable td:first-child > a { white-space:nowrap; font-weight:600; text-decoration:underline; }
     #revTable td:first-child > a::after { content:'↗'; margin-left:3px; font-size:0.85em; }
     #revTable tr.selected td:first-child > a { color:inherit; }
@@ -169,6 +174,7 @@ ui <- navbarPage(
             actionButton("meta_analysis", "Run the meta-analysis",
                          style="color: #fff; background-color: black; border-color: black"),
             br(),
+            uiOutput("meta_brief_ui"),
             h4("Estimated correlations"),
             DT::DTOutput("metaResults"),
             helpText("Correlations and their confidence intervals are on the r scale. N is the sum of coded reference sample sizes, not a count of unique people."),
@@ -308,6 +314,8 @@ academicachievement ~ selfmanagement + socialengagement + conscientiousness + ex
             p("One-stage MASEM; between-study heterogeneity is fixed at zero (the existing model setting)."),
             uiOutput("sem_diagnostics"),
             uiOutput("fit_ui"),  # This will show either text or table dynamically
+            uiOutput("sem_brief_focus_ui"),
+            uiOutput("sem_brief_ui"),
             h4("Model estimates"),
             withSpinner(tableOutput("SEMresults")), #withSpinner
             helpText("Regression coefficients, loadings, covariances and variances are different parameters; they are not all correlations. Fixed coefficients remain visible in the model syntax; this table lists estimated parameters."),
