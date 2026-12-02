@@ -1,0 +1,13 @@
+check,result,detail,checked_at_utc
+raw_exports_unchanged,PASS,"Both raw BibTeX MD5 values match the import audit; 39 imports (29 Scopus, 10 WoS).",2026-12-01T21:42:20Z
+registry_reconciliation,PASS,"385 historical + 26 new = 411 promoted registry records, using guarded promotion.",2026-12-01T21:42:20Z
+title_abstract_coverage,PASS,"26 exact screening IDs; 13 BOOK exclusions, 10 include and 3 uncertain retained.",2026-12-01T21:42:20Z
+full_text_json_ids_hashes,PASS,"13/13 PDFs assessed and typed JSONs validated; four previous assessments retained, nine added.",2026-12-01T21:42:20Z
+human_adjudication,PASS,"All three user adjudications resolved: 0155/0163 excluded, 0156 both. Final routes: 10 exclude, 1 review, 2 both.",2026-12-01T21:42:20Z
+new_coding_and_dates,PASS,0151 review-only; 0154a and 0156a assigned by workflow. Export/download date 2026-12-01: Scopus header and explicit user WoS confirmation.,2026-12-01T21:42:20Z
+published_matrix_extraction,PASS,"0154a: 36 published pairs, N=700. 0156a: 35 published pairs, N=132-133; 31 unreported pairs and their unknown Ns remain missing. No synthetic individuals. Raw data not publicly available; access statements/provenance retained, no author contact sent.",2026-12-01T21:42:20Z
+historical_scientific_values,PASS,"Every pre-update metadata, review and coding value compared by stable ID against Git HEAD and preserved exactly.",2026-12-01T21:42:20Z
+full_text_test_suite,PASS,Full-text suite passed after human adjudication.,2026-12-01T21:42:20Z
+general_test_suite,PASS,Combined tests/testthat suite passed after updating reviewed November count expectations and the synthetic future-batch fixture; new missing-pair-N guard tests passed.,2026-12-01T21:42:20Z
+manual_backup,PASS,"Existing Git-ignored manual backup reproduced all 40 matrices and 54 articles; explicit 0154/0156 published-data recipes, no TODO_SCORING. storico_originale preserved.",2026-12-01T21:42:20Z
+monthly_update,PASS,"Final CSV/XLSX results and search history saved; eligibility, coding, matrices and local manual backup complete. No commit or push made.",2026-12-01T21:42:20Z

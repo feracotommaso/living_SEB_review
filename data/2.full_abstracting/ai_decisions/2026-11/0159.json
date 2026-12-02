@@ -1,0 +1,57 @@
+{
+  "screening_record_id": "seb_b4577d26f6887a6a",
+  "paper_id": "0159",
+  "doi": "10.1007/s12144-026-10322-2",
+  "review_eligible": false,
+  "review_exclusion_reason": "NON_SEB_FRAMEWORK",
+  "review_rationale": "The paper studies networks within the OECD SSES Big Five-based framework. A general introductory reference to the SEB literature does not amount to substantive adoption, testing or extension of SEB/BESSI.",
+  "review_evidence": [
+    {
+      "evidence": "The stated study aims and hypotheses concern age differences in SSES 2023 networks in Jinan.",
+      "page": 2,
+      "locator": "The present study"
+    },
+    {
+      "evidence": "The instrument is explicitly identified as the OECD SSES framework with five Big Five-linked domains, agreement items and IRT scores.",
+      "page": 3,
+      "locator": "Measures"
+    }
+  ],
+  "framework_relation_tags": [],
+  "meta_status": "ineligible",
+  "meta_exclusion_reason": "NO_ELIGIBLE_BESSI_MEASURE",
+  "meta_pending_reason": null,
+  "meta_rationale": "The original quantitative analyses use OECD SSES 2023 measures rather than BESSI-derived measurement. The presence of skill networks or accessible OECD data does not satisfy the source-measure criterion.",
+  "meta_evidence": [
+    {
+      "evidence": "All skill measures use the SSES instrument, nine-item facets with agree/disagree response options transformed into IRT scale scores.",
+      "page": 3,
+      "locator": "Measures"
+    },
+    {
+      "evidence": "Results report networks and centralities for the two SSES age cohorts; data access is through the OECD SSES team.",
+      "page": 5,
+      "locator": "Results; Data availability on page 9"
+    }
+  ],
+  "bessi_measure_classification": "clearly_ineligible",
+  "bessi_target_construct": "not_applicable",
+  "eligible_quantitative_components": [],
+  "quantitative_scope_rationale": "No component contains eligible BESSI measurement; no sample or matrix IDs are assigned.",
+  "publication_language": "English",
+  "language_ai_assessed": true,
+  "clinical_population_classification": "not_clinical",
+  "requires_human_review": false,
+  "human_review_reasons": [],
+  "decision_confidence": "high",
+  "final_route": "exclude",
+  "current_route": "exclude",
+  "decision_source": "ai",
+  "eligibility_policy_version": "2.0.0",
+  "workflow_version": "2.2.0",
+  "screening_date": "2026-12-01",
+  "human_review_summary": null,
+  "ai_recommendation": null,
+  "decision_options": [],
+  "provenance_note": "New assessment of the complete main article body, including methods, results, discussion and declarations, extracted with PDF page boundaries from data/2.full_abstracting/pdfs/0159.pdf; SHA256=967ffcc2626dc8782a2f629cf7e703652a69d43c60453b35de34ebeb16a332b0. Title and DOI verified against the batch manifest. PDF supplied locally by the user on 2026-12-01; original download date not independently confirmed. No supplementary file was supplied under this ID; the main article establishes the recorded eligibility dimensions. Model: GPT-6; UTC timestamp: 2026-12-01T21:12:19Z. No author contact made."
+}

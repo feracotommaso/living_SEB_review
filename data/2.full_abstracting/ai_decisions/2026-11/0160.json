@@ -1,0 +1,57 @@
+{
+  "screening_record_id": "seb_b9454baf693aa7a6",
+  "paper_id": "0160",
+  "doi": "10.1111/aphw.70248",
+  "review_eligible": false,
+  "review_exclusion_reason": "NON_SEB_FRAMEWORK",
+  "review_rationale": "The paper explicitly positions its hypotheses, network interpretation and conclusions within positive youth development and the OECD SSES framework. SEB-related sources provide broad background alignment, without a substantive SEB framework test, extension or comparison.",
+  "review_evidence": [
+    {
+      "evidence": "The theoretical organization is PYD, including developmental assets and competence models; the study specifies the OECD fifteen-facet framework.",
+      "page": 3,
+      "locator": "Literature review, continuing on page 4"
+    },
+    {
+      "evidence": "The final interpretation and conclusion return to PYD and SSES network organization.",
+      "page": 19,
+      "locator": "Theoretical implications and conclusion on pages 20-21"
+    }
+  ],
+  "framework_relation_tags": [],
+  "meta_status": "ineligible",
+  "meta_exclusion_reason": "NO_ELIGIBLE_BESSI_MEASURE",
+  "meta_pending_reason": null,
+  "meta_rationale": "The quantitative contribution uses OECD SSES 2019 facet scales and WLE scores, not BESSI-derived measurement. The availability of bivariate correlations and original secondary analyses does not satisfy the source-measure requirement.",
+  "meta_evidence": [
+    {
+      "evidence": "Fifteen facets are assessed with eight agreement items each, using OECD IRT/WLE scores.",
+      "page": 7,
+      "locator": "Methods, Social-emotional skills"
+    },
+    {
+      "evidence": "The instrument inventory is explicitly the SSES assessment scales; tables report the two age cohorts.",
+      "page": 8,
+      "locator": "Table 1; Tables 2-3 on pages 11-12"
+    }
+  ],
+  "bessi_measure_classification": "clearly_ineligible",
+  "bessi_target_construct": "not_applicable",
+  "eligible_quantitative_components": [],
+  "quantitative_scope_rationale": "No component contains eligible BESSI measurement; no sample or matrix IDs are assigned.",
+  "publication_language": "English",
+  "language_ai_assessed": true,
+  "clinical_population_classification": "not_clinical",
+  "requires_human_review": false,
+  "human_review_reasons": [],
+  "decision_confidence": "high",
+  "final_route": "exclude",
+  "current_route": "exclude",
+  "decision_source": "ai",
+  "eligibility_policy_version": "2.0.0",
+  "workflow_version": "2.2.0",
+  "screening_date": "2026-12-01",
+  "human_review_summary": null,
+  "ai_recommendation": null,
+  "decision_options": [],
+  "provenance_note": "New assessment of the complete main article body, including methods, results, discussion and declarations, extracted with PDF page boundaries from data/2.full_abstracting/pdfs/0160.pdf; SHA256=ed2eebb67ad25e030978c11adbb8beea1419d52fd1229410e26312d7cecb4265. Title and DOI verified against the batch manifest. PDF supplied locally by the user on 2026-12-01; original download date not independently confirmed. No supplementary file was supplied under this ID; the main article establishes the recorded eligibility dimensions. Model: GPT-6; UTC timestamp: 2026-12-01T21:14:44Z. No author contact made."
+}

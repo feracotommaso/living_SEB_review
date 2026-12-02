@@ -1,3 +1,28 @@
+## 2026-12-02 - November 2026 monthly database update
+
+- Imported 39 records from the 1 December Scopus/Web of Science searches;
+  removed 13 duplicates and promoted 26 new records through the guarded workflow.
+  The bibliographic registry now contains 411 unique records. Raw exports are unchanged.
+- Completed title/abstract screening of all 26 records and full-text assessment of
+  all 13 retained publications. Preserved the original AI assessments and all three
+  user adjudications: 10 full-text exclusions, one review-only article (0151), and
+  two review/meta articles (0154 and 0156).
+- Added reproducible published-correlation extraction scripts and matrices 0154a
+  (36 correlations, reference N=700) and 0156a (35 correlations, reference N=133).
+  Preserved 31 unreported correlations in 0156a as missing, together with the
+  documented 132-133 pair-N range and developmental/informant measurement limits.
+  MetaSEM continues to receive one reference N per matrix; pair Ns remain technical
+  provenance. No individual records were reconstructed and no author was contacted.
+- Added source/evidence records, ten variable definitions and two review topics;
+  updated canonical CSVs and derived workbooks to 40 quantitative samples and
+  54 review articles. All pre-existing scientific coding and results are unchanged.
+- Added guarded export/validation for incomplete published matrices, retaining
+  unknown pair Ns only for unreported correlations. Updated the November count
+  regression expectations and moved the synthetic future-batch fixture to December.
+- Full-text tests and the complete repository suite passed. The existing ignored
+  manual backup reproduced all 40 matrices and 54 articles, including the two new
+  explicit extraction recipes; original backup history and private data remain local.
+
 ## 2026-11-28 - Recheck eligibility components and duplicate reviews before saving
 
 - Validate coded samples against full-text components before preparing coding or

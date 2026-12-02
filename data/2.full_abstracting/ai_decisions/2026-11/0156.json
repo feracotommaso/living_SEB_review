@@ -1,0 +1,70 @@
+{
+  "review_eligible": true,
+  "review_exclusion_reason": null,
+  "review_rationale": "BESSI-45 domains are substantive outcomes and correlates in a study of movement participation, extending the measure to young children and teacher reports.",
+  "review_evidence": [
+    {
+      "evidence": "Research questions compare teacher-rated BESSI domains across activity contexts and examine motor-skill correlations.",
+      "page": 3,
+      "locator": "Study questions and Sections 2.1-2.3; BESSI details on page 4"
+    }
+  ],
+  "framework_relation_tags": [
+    "MEASURES_SEB_SKILLS_SUBSTANTIVELY",
+    "EXTENDS_OR_MODIFIES_SEB_FRAMEWORK"
+  ],
+  "meta_status": "uncertain",
+  "meta_exclusion_reason": null,
+  "meta_pending_reason": null,
+  "meta_rationale": "The target is clearly skill capacity and original correlations are reported. However, the Chinese BESSI-45 observer form is used in 6-7-year-old children without validation for this age/language/informant combination. Source-measure validity is material under the current policy and requires human judgment. This is not an automatic exclusion.",
+  "meta_evidence": [
+    {
+      "evidence": "Four homeroom teachers use an unmodified Chinese observer-report BESSI-45 with standard ability instructions; cited validation concerns older respondents and Chinese adults.",
+      "page": 4,
+      "locator": "Section 2.3 Materials; visually verified"
+    },
+    {
+      "evidence": "The authors call this a high-risk extension requiring age-specific psychometric support and report domain intercorrelations of 0.61-0.92, consistent with possible general-impression effects.",
+      "page": 12,
+      "locator": "Section 4.1 Limitations, continued from page 11; visually verified"
+    },
+    {
+      "evidence": "Original Pearson motor-domain correlations are given for the full sample and activity groups; lack of correlations is not the eligibility blocker.",
+      "page": 8,
+      "locator": "Figure 3; narrative and rater-clustering discussion on pages 9-10"
+    },
+    {
+      "evidence": "Individual data are not public because of privacy and ethical restrictions involving children.",
+      "page": 13,
+      "locator": "Data Availability Statement"
+    }
+  ],
+  "bessi_measure_classification": "human_judgment",
+  "bessi_target_construct": "seb_skill_level_or_capacity",
+  "eligible_quantitative_components": [],
+  "quantitative_scope_rationale": "No quantitative component is authorized pending the source-measure adjudication. This is a single cross-sectional study with activity groups and a girls-only sensitivity analysis; do not assign sample or matrix IDs now.",
+  "publication_language": "English",
+  "language_ai_assessed": true,
+  "clinical_population_classification": "not_clinical",
+  "requires_human_review": true,
+  "human_review_reasons": [
+    "AMBIGUOUS_BESSI_MEASURE"
+  ],
+  "decision_confidence": "medium",
+  "final_route": null,
+  "current_route": "review_meta_uncertain",
+  "decision_source": "ai",
+  "eligibility_policy_version": "2.0.0",
+  "workflow_version": "2.2.0",
+  "screening_date": "2026-12-01",
+  "human_review_summary": "Should standard, unmodified Chinese BESSI-45 teacher ratings in 6-7-year-olds count as eligible source measurement despite absent validation for this developmental/informant context? Review inclusion is supported independently.",
+  "ai_recommendation": "Provisionally favor quantitative inclusion with explicit developmental/informant validity caveats, because items and standard capacity instructions were retained and observer reports are identified by the developers as an option for younger children. Human adjudication is required because the paper itself explicitly acknowledges the validation gap and substantial domain overlap; do not mark eligible automatically.",
+  "decision_options": [
+    "Accept source measurement: retain review eligibility and make the main study quantitatively eligible; verify available data and extraction scope subsequently.",
+    "Reject source measurement for this unvalidated age/language/informant extension: retain for review only, with NO_ELIGIBLE_BESSI_MEASURE."
+  ],
+  "screening_record_id": "seb_90e4b10bb0f1e6ff",
+  "paper_id": "0156",
+  "doi": "10.3390/children13111524",
+  "provenance_note": "New assessment of the complete main article, data/2.full_abstracting/pdfs/0156.pdf; SHA256=ca226dadbc5e240b6c85d87a22cefad9517c650fe804ddaaef296fbd75eb9c4b. PDF text extracted with page boundaries; decisive measure/table pages visually checked for 0154 and 0156. No supplementary file acquired or assessed; main text supplies the evidence for the recorded eligibility dimensions. Retrieved 2026-12-01; download URLs and attempts in data/2.full_abstracting/acquisition/2026-11.csv. Model: GPT-6; assessment timestamp UTC: 2026-12-01T20:54:09Z. No author contact was made."
+}

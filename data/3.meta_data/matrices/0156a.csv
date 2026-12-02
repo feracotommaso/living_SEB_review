@@ -1,0 +1,13 @@
+variable,selfmanagementother,socialengagementother,cooperationother,emotionalresilienceother,innovationother,posturalcontrolleftanteriortask,posturalcontrolleftposteromedialtask,posturalcontrolleftposterolateraltask,posturalcontrolrightanteriortask,posturalcontrolrightposteromedialtask,posturalcontrolrightposterolateraltask,posturalcontroltask
+selfmanagementother,1,,,,,-0.01,0.04,0.04,-0.07,0.07,0.02,0.03
+socialengagementother,,1,,,,0.04,0.06,0.04,-0.03,0.05,0.07,0.05
+cooperationother,,,1,,,-0.1,0.04,0.14,-0.09,0.15,0.09,0.06
+emotionalresilienceother,,,,1,,-0.11,0.01,0.09,-0.12,0.12,0.04,0.02
+innovationother,,,,,1,0.01,0.13,0.19,0,0.19,0.15,0.14
+posturalcontrolleftanteriortask,-0.01,0.04,-0.1,-0.11,0.01,1,,,,,,
+posturalcontrolleftposteromedialtask,0.04,0.06,0.04,0.01,0.13,,1,,,,,
+posturalcontrolleftposterolateraltask,0.04,0.04,0.14,0.09,0.19,,,1,,,,
+posturalcontrolrightanteriortask,-0.07,-0.03,-0.09,-0.12,0,,,,1,,,
+posturalcontrolrightposteromedialtask,0.07,0.05,0.15,0.12,0.19,,,,,1,,
+posturalcontrolrightposterolateraltask,0.02,0.07,0.09,0.04,0.15,,,,,,1,
+posturalcontroltask,0.03,0.05,0.06,0.02,0.14,,,,,,,1

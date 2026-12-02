@@ -1,0 +1,57 @@
+{
+  "review_eligible": false,
+  "review_exclusion_reason": "NON_SEB_FRAMEWORK",
+  "review_rationale": "This narrative/conceptual review synthesizes alexithymia using an attention-appraisal model grounded in Gross's process model of emotion regulation. Emotion processing is the substantive focus; it does not adopt or synthesize the SEB/BESSI framework.",
+  "review_evidence": [
+    {
+      "evidence": "The stated purpose is a comprehensive review of alexithymia and an integrative attention-appraisal account of its mechanisms and outcomes.",
+      "page": 1,
+      "locator": "Title, abstract and opening rationale"
+    },
+    {
+      "evidence": "The model maps alexithymia onto the process model of emotion regulation, organized around attention and appraisal, not the SEB/BESSI taxonomy.",
+      "page": 4,
+      "locator": "Sections 2.2-3; Figure 4 on page 5"
+    },
+    {
+      "evidence": "The conclusion frames the contribution as a process-level account of alexithymia within affective science.",
+      "page": 14,
+      "locator": "Section 6 Concluding comment"
+    }
+  ],
+  "framework_relation_tags": [],
+  "meta_status": "ineligible",
+  "meta_exclusion_reason": "NO_ORIGINAL_QUANTITATIVE_DATA",
+  "meta_pending_reason": null,
+  "meta_rationale": "The article is a review and theoretical synthesis of existing research, with no original quantitative participant component or BESSI measurement to extract.",
+  "meta_evidence": [
+    {
+      "evidence": "The publication is labelled Review Article; evidence examples and measurement comparisons summarize previously published studies.",
+      "page": 1,
+      "locator": "Article type and purpose; Tables 1-4 and Sections 1-6"
+    }
+  ],
+  "bessi_measure_classification": "not_applicable",
+  "bessi_target_construct": "not_applicable",
+  "eligible_quantitative_components": [],
+  "quantitative_scope_rationale": "No original quantitative component; examples of participants and associations are attributed to earlier studies and must not be counted as new samples.",
+  "publication_language": "English",
+  "language_ai_assessed": true,
+  "clinical_population_classification": "not_applicable",
+  "requires_human_review": false,
+  "human_review_reasons": [],
+  "decision_confidence": "high",
+  "final_route": "exclude",
+  "current_route": "exclude",
+  "decision_source": "ai",
+  "eligibility_policy_version": "2.0.0",
+  "workflow_version": "2.2.0",
+  "screening_date": "2026-12-01",
+  "human_review_summary": null,
+  "ai_recommendation": null,
+  "decision_options": [],
+  "screening_record_id": "seb_d1b5d94aa8c84fc3",
+  "paper_id": "0161",
+  "doi": "10.1016/j.jad.2026.122516",
+  "provenance_note": "New assessment of the complete main article, data/2.full_abstracting/pdfs/0161.pdf; SHA256=071b7ca576edc8a6c116569089d23307b7be9bf07a8fdae527c9f19831cd6ed6. PDF text extracted with page boundaries; decisive measure/table pages visually checked for 0154 and 0156. No supplementary file acquired or assessed; main text supplies the evidence for the recorded eligibility dimensions. Retrieved 2026-12-01; download URLs and attempts in data/2.full_abstracting/acquisition/2026-11.csv. Model: GPT-6; assessment timestamp UTC: 2026-12-01T20:54:09Z. No author contact was made."
+}

@@ -1,4 +1,13 @@
 # Readable comparisons replace frozen signatures on derived files.
+wf_validate_pair_ns <- function(pair_n, correlations, reference_n) {
+  reported <- !is.na(correlations)
+  if (length(pair_n) != length(correlations) ||
+      any(!is.na(pair_n) & (!is.finite(pair_n) | pair_n < 0 | pair_n > reference_n | pair_n != floor(pair_n))) ||
+      any(reported & (is.na(pair_n) | pair_n < 2)))
+    stop("N per coppia incompatibile con le correlazioni riportate.", call. = FALSE)
+  invisible(TRUE)
+}
+
 wf_build_results <- function(records = wf_read(wf_records_path)) {
   wf_validate_records(records, records)
   current <- wf_current(records)
@@ -51,9 +60,11 @@ wf_build_results <- function(records = wf_read(wf_records_path)) {
       expected <- paste(colnames(m)[indices[,1]], colnames(m)[indices[,2]], sep = "|")
       if (anyDuplicated(keys) || !setequal(keys, expected)) stop("Copertura N per coppia non valida: ", id)
       pn <- wf_number(pairs$n[match(expected, keys)], "pair n")
-      if (anyNA(pn) || any(pn < 0 | pn > n | pn != floor(pn)) || any(!is.na(m[indices]) & pn < 2)) stop("N per coppia incompatibile: ", id)
-      if (min(pn) != max(pn)) issues[[length(issues)+1L]] <- data.frame(matrix_id = id,
-        issue = paste0("N per correlazione: ", min(pn), "-", max(pn), "; N di riferimento: ", n))
+      wf_validate_pair_ns(pn, m[indices], n)
+      if (anyNA(pn)) issues[[length(issues)+1L]] <- data.frame(matrix_id = id,
+        issue = "N non riportati per correlazioni anch'esse non riportate; mantenuti mancanti")
+      if (any(!is.na(pn)) && min(pn, na.rm = TRUE) != max(pn, na.rm = TRUE)) issues[[length(issues)+1L]] <- data.frame(matrix_id = id,
+        issue = paste0("N per correlazione: ", min(pn, na.rm = TRUE), "-", max(pn, na.rm = TRUE), "; N di riferimento: ", n))
     }
   }
   metadata <- dplyr::bind_rows(lapply(active, function(path) data_combine(path, current$basic)))

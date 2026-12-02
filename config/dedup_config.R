@@ -4,9 +4,9 @@
 workflow_version <- "2026-11.1"
 expected_citesource_version <- "0.2.1"
 
-batch_id <- "2026-10"
-history_through <- "2026-09"
-search_run_date <- "2026-11-02"
+batch_id <- "2026-11"
+history_through <- "2026-10"
+search_run_date <- "2026-12-01"
 
 # An explicit process-local selector isolates external intake from monthly runs.
 # In RStudio: Sys.setenv(LIVING_SEB_BATCH_ID = "YYYY-MM-external-01").

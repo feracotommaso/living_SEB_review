@@ -189,6 +189,15 @@ matrices directly into `data/3.meta_data/matrices/`, pair-specific Ns into
 CSV matrices include row labels; XLSX matrices preserve the square-column layout
 consumed by historical analysis. Keep participant identifiers out of these exports.
 
+For a documented published-correlation fallback, use
+`extraction_export_published()` after checking individual-data availability.
+Keep the transcribed coefficients and source-specific missingness visible in the
+article script; create no synthetic individual records. Unreported correlations
+remain missing. Their pair Ns may also remain missing, but every reported
+correlation requires a documented valid N. Preserve discrepancies between nominal
+figure Ns and explicit supplement missingness in coding evidence and notes.
+An incomplete published matrix is reported as incomplete, never imputed or repaired.
+
 If the documented reference N differs from released rows, pass `reference_n`
 explicitly to `wf_compact_extraction()` (as in 0050b). The technical summary keeps
 `input_rows` separately; pair Ns must not exceed reference N. Do not delete

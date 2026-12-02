@@ -1,0 +1,59 @@
+{
+  "screening_record_id": "seb_172a7f636d796151",
+  "paper_id": "0151",
+  "doi": "10.1016/j.leaqua.2026.102017",
+  "review_eligible": true,
+  "review_exclusion_reason": null,
+  "review_rationale": "This integrative conceptual review explicitly compares BESSI with other established social-skills models as part of its substantive analysis of capacities, traits, enactment and evaluation. The BESSI comparison contributes to the central conceptual-integration argument; adopting BESSI as the final framework or administering it is not required for review eligibility.",
+  "review_evidence": [
+    {
+      "evidence": "The conceptual comparison names BESSI as a model emphasizing learned/developable capacities and distinguishes these models from emotional-intelligence and self-regulation approaches.",
+      "page": 3,
+      "locator": "Fragmentation and redundancy in social skills research; continuation on page 4"
+    },
+    {
+      "evidence": "Table 2 explicitly characterizes the BESSI conception and separation from traits within a comparative inventory of established frameworks; surrounding prose uses the comparison to motivate integration.",
+      "page": 4,
+      "locator": "Table 2 Existing Models and Frameworks of Social Skills"
+    }
+  ],
+  "framework_relation_tags": [
+    "COMPARES_SEB_WITH_OTHER_FRAMEWORKS"
+  ],
+  "meta_status": "ineligible",
+  "meta_exclusion_reason": "NO_ORIGINAL_QUANTITATIVE_DATA",
+  "meta_pending_reason": null,
+  "meta_rationale": "This is a systematic, theory-guided integrative review and evidence map of prior articles. Its counts of coded relationships and coding-agreement statistics do not constitute an original participant-level BESSI quantitative contribution eligible for the database.",
+  "meta_evidence": [
+    {
+      "evidence": "The systematic-review methods search and code published studies rather than recruit participants for BESSI assessment.",
+      "page": 10,
+      "locator": "Systematic review"
+    },
+    {
+      "evidence": "The 935 usable articles and 14,233 coded relationship rows are an evidence map, explicitly not treated as meta-analytic effect sizes.",
+      "page": 11,
+      "locator": "Integrating evidence from the corpus of studies"
+    }
+  ],
+  "bessi_measure_classification": "not_applicable",
+  "bessi_target_construct": "not_applicable",
+  "eligible_quantitative_components": [],
+  "quantitative_scope_rationale": "An integrative evidence synthesis, with no eligible original participant-level BESSI component; no sample or matrix IDs are assigned.",
+  "publication_language": "English",
+  "language_ai_assessed": true,
+  "clinical_population_classification": "not_applicable",
+  "requires_human_review": false,
+  "human_review_reasons": [],
+  "decision_confidence": "medium",
+  "final_route": "review",
+  "current_route": "review",
+  "decision_source": "ai",
+  "eligibility_policy_version": "2.0.0",
+  "workflow_version": "2.2.0",
+  "screening_date": "2026-12-01",
+  "human_review_summary": null,
+  "ai_recommendation": null,
+  "decision_options": [],
+  "provenance_note": "New assessment of the complete main article body, including methods, results, discussion and declarations, extracted with PDF page boundaries from data/2.full_abstracting/pdfs/0151.pdf; SHA256=a8744112f820cfb979e6d4607c857500141fadc881c1c4db51fb1463c250759f. Title and DOI verified against the batch manifest. PDF supplied locally by the user on 2026-12-01; original download date not independently confirmed. No supplementary file was supplied under this ID; the main article establishes the recorded eligibility dimensions. Model: GPT-6; UTC timestamp: 2026-12-01T21:18:15Z. No author contact made."
+}

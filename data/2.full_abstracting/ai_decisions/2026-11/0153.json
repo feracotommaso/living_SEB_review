@@ -1,0 +1,57 @@
+{
+  "screening_record_id": "seb_512993a406a6b1b8",
+  "paper_id": "0153",
+  "doi": "10.1016/j.actpsy.2026.108090",
+  "review_eligible": false,
+  "review_exclusion_reason": "NON_SEB_FRAMEWORK",
+  "review_rationale": "The substantive model is neuropsychological social cognition, partitioned into perception, understanding and regulation. Its latent-factor validation is not an application, test or extension of the SEB/BESSI framework.",
+  "review_evidence": [
+    {
+      "evidence": "The article selects a three-subdomain social-cognition framework and tests its unity/diversity using the Miyake latent-variable approach.",
+      "page": 2,
+      "locator": "Introduction and study objectives"
+    },
+    {
+      "evidence": "Discussion interprets the results in terms of social-cognition taxonomies and neuropsychological assessment.",
+      "page": 9,
+      "locator": "Discussion, strengths/limitations and conclusions"
+    }
+  ],
+  "framework_relation_tags": [],
+  "meta_status": "ineligible",
+  "meta_exclusion_reason": "NO_ELIGIBLE_BESSI_MEASURE",
+  "meta_pending_reason": null,
+  "meta_rationale": "The original healthy-adult study administers a neuropsychological social-cognition battery, including facial emotion tasks, TAS-20, faux-pas/cartoon/empathy tasks and social-norm/self-monitoring measures. None is BESSI-derived.",
+  "meta_evidence": [
+    {
+      "evidence": "Perception and understanding measures are FEEST/Ekman, ERT, TAS-20 DIF, Faux Pas, Cartoons and Story-Based Empathy.",
+      "page": 3,
+      "locator": "Sections 2.3.1-2.3.2"
+    },
+    {
+      "evidence": "Regulation uses Social Norms Questionnaire, Moral Behavior Inventory and Revised Self-Monitoring Scale; the dependent measure is Tommy's Quest.",
+      "page": 4,
+      "locator": "Sections 2.3.3-2.3.5"
+    }
+  ],
+  "bessi_measure_classification": "clearly_ineligible",
+  "bessi_target_construct": "not_applicable",
+  "eligible_quantitative_components": [],
+  "quantitative_scope_rationale": "No component contains eligible BESSI measurement; no sample or matrix IDs are assigned.",
+  "publication_language": "English",
+  "language_ai_assessed": true,
+  "clinical_population_classification": "not_clinical",
+  "requires_human_review": false,
+  "human_review_reasons": [],
+  "decision_confidence": "high",
+  "final_route": "exclude",
+  "current_route": "exclude",
+  "decision_source": "ai",
+  "eligibility_policy_version": "2.0.0",
+  "workflow_version": "2.2.0",
+  "screening_date": "2026-12-01",
+  "human_review_summary": null,
+  "ai_recommendation": null,
+  "decision_options": [],
+  "provenance_note": "New assessment of the complete main article body, including methods, results, discussion and declarations, extracted with PDF page boundaries from data/2.full_abstracting/pdfs/0153.pdf; SHA256=4c1654732f89ff32c59ec85d8c58aec4d0b752fadc288d689313c7e6cdd63154. Title and DOI verified against the batch manifest. PDF supplied locally by the user on 2026-12-01; original download date not independently confirmed. No supplementary file was supplied under this ID; the main article establishes the recorded eligibility dimensions. Model: GPT-6; UTC timestamp: 2026-12-01T21:12:19Z. No author contact made."
+}

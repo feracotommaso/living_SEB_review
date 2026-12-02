@@ -1,0 +1,57 @@
+{
+  "screening_record_id": "seb_50c263dae0fb1b21",
+  "paper_id": "0152",
+  "doi": "10.1002/car.70188",
+  "review_eligible": false,
+  "review_exclusion_reason": "NON_SEB_FRAMEWORK",
+  "review_rationale": "The theoretical model is Bronfenbrenner's PPCT ecological-developmental model. Social and emotional competences are operationalized with OECD SSES domains; SEB/BESSI papers supply contextual citations rather than a substantive framework application or comparison.",
+  "review_evidence": [
+    {
+      "evidence": "Section 1.1 expressly adopts the Process-Person-Context-Time model and Figure 1 maps the variables onto it.",
+      "page": 2,
+      "locator": "Section 1.1 Theoretical Framework; Figure 1 on page 3"
+    },
+    {
+      "evidence": "The competence measures are SSES engaging-with-others and emotional-regulation domains grounded in the OECD Big Five model.",
+      "page": 6,
+      "locator": "Section 2.2.3"
+    }
+  ],
+  "framework_relation_tags": [],
+  "meta_status": "ineligible",
+  "meta_exclusion_reason": "NO_ELIGIBLE_BESSI_MEASURE",
+  "meta_pending_reason": null,
+  "meta_rationale": "The study uses OECD SSES 2023 scales rather than BESSI-derived items. Developmental difficulties and overlapping subgroups do not independently determine this exclusion; the source-measure criterion already resolves quantitative eligibility.",
+  "meta_evidence": [
+    {
+      "evidence": "Assertiveness, sociability, energy, stress resistance, emotional control and optimism are nine-item SSES scales with agreement ratings and OECD weighted scale scores.",
+      "page": 6,
+      "locator": "Section 2.2.3, continuing on page 7"
+    },
+    {
+      "evidence": "Parent-reported developmental difficulty categories define overlapping analytic groups; this does not establish a severe clinical population.",
+      "page": 5,
+      "locator": "Section 2.1; overlap limitation on page 12"
+    }
+  ],
+  "bessi_measure_classification": "clearly_ineligible",
+  "bessi_target_construct": "not_applicable",
+  "eligible_quantitative_components": [],
+  "quantitative_scope_rationale": "No component contains eligible BESSI measurement; no sample or matrix IDs are assigned.",
+  "publication_language": "English",
+  "language_ai_assessed": true,
+  "clinical_population_classification": "unknown",
+  "requires_human_review": false,
+  "human_review_reasons": [],
+  "decision_confidence": "high",
+  "final_route": "exclude",
+  "current_route": "exclude",
+  "decision_source": "ai",
+  "eligibility_policy_version": "2.0.0",
+  "workflow_version": "2.2.0",
+  "screening_date": "2026-12-01",
+  "human_review_summary": null,
+  "ai_recommendation": null,
+  "decision_options": [],
+  "provenance_note": "New assessment of the complete main article body, including methods, results, discussion and declarations, extracted with PDF page boundaries from data/2.full_abstracting/pdfs/0152.pdf; SHA256=4a5955f2ecd96e0a953aee0f45ee52cb7fc34aefff78033d80aa536c0b094d1b. Title and DOI verified against the batch manifest. PDF supplied locally by the user on 2026-12-01; original download date not independently confirmed. No supplementary file was supplied under this ID; the main article establishes the recorded eligibility dimensions. Model: GPT-6; UTC timestamp: 2026-12-01T21:13:35Z. No author contact made."
+}

@@ -1,0 +1,64 @@
+{
+  "screening_record_id": "seb_f53f91f5e0d954df",
+  "paper_id": "0163",
+  "doi": "10.1016/j.learninstruc.2026.102500",
+  "review_eligible": true,
+  "review_exclusion_reason": null,
+  "review_rationale": "Provisionally retain for review because the conceptual section develops the SEB trait-versus-capacity distinction and a later limitation discusses the BESSI skill coverage. However, the adopted framework and actual measures are explicitly OECD/PISA, leaving a substantive boundary judgment about SEB focus.",
+  "review_evidence": [
+    {
+      "evidence": "Section 2.1 develops functional-capacity versus typical-trait conceptualization with Soto et al. (2021, 2022), while also expressly adopting OECD Big Five domains.",
+      "page": 2,
+      "locator": "Section 2.1 Big Five Theory: Socio-emotional skills"
+    },
+    {
+      "evidence": "The limitations explicitly contrast BESSI coverage with PISA and suggest future tests of alternative frameworks; BESSI is not administered.",
+      "page": 13,
+      "locator": "Section 5.5, continuing on page 14"
+    }
+  ],
+  "framework_relation_tags": [
+    "OTHER_SUBSTANTIVE_SEB_RELATION"
+  ],
+  "meta_status": "ineligible",
+  "meta_exclusion_reason": "NO_ELIGIBLE_BESSI_MEASURE",
+  "meta_pending_reason": null,
+  "meta_rationale": "All profile indicators are OECD PISA 2022 agreement scales. The BESSI is discussed as an alternative measure absent from this dataset; therefore no original quantitative component meets source-measure eligibility.",
+  "meta_evidence": [
+    {
+      "evidence": "All variables are taken from PISA 2022; profile indicators use the seven OECD facet measures grouped into five broad domains.",
+      "page": 5,
+      "locator": "Section 3.2 Measures"
+    },
+    {
+      "evidence": "The authors explicitly state that only available OECD-designed items could be used and identify BESSI skills as unmeasured alternatives.",
+      "page": 13,
+      "locator": "Section 5.5 Limitations, continued on page 14"
+    }
+  ],
+  "bessi_measure_classification": "clearly_ineligible",
+  "bessi_target_construct": "not_applicable",
+  "eligible_quantitative_components": [],
+  "quantitative_scope_rationale": "No component contains eligible BESSI measurement; no sample or matrix IDs are assigned.",
+  "publication_language": "English",
+  "language_ai_assessed": true,
+  "clinical_population_classification": "not_clinical",
+  "requires_human_review": true,
+  "human_review_reasons": [
+    "FRAMEWORK_ADOPTION_UNCLEAR"
+  ],
+  "decision_confidence": "medium",
+  "final_route": null,
+  "current_route": "human_review_required",
+  "decision_source": "ai",
+  "eligibility_policy_version": "2.0.0",
+  "workflow_version": "2.2.0",
+  "screening_date": "2026-12-01",
+  "human_review_summary": "Does the substantive capacity-based theoretical discussion and BESSI coverage comparison warrant review inclusion despite explicit adoption and measurement of the OECD/PISA taxonomy? This is the same review-boundary issue as 0155; quantitative non-BESSI exclusion remains independent.",
+  "ai_recommendation": "Favor review-only retention under the sensitivity-first principle, because SEB conceptualization and BESSI coverage receive substantive discussion. Ask the human reviewer to decide the boundary consistently with 0155; no final route is assigned before adjudication.",
+  "decision_options": [
+    "Retain for review only: accept the conceptual engagement with SEB/BESSI as substantive, while retaining quantitative exclusion for NO_ELIGIBLE_BESSI_MEASURE.",
+    "Exclude from review and meta: treat SEB/BESSI as contextual and future-work comparisons within an OECD study; NON_SEB_FRAMEWORK for review and NO_ELIGIBLE_BESSI_MEASURE for meta."
+  ],
+  "provenance_note": "New assessment of the complete main article body, including methods, results, discussion and declarations, extracted with PDF page boundaries from data/2.full_abstracting/pdfs/0163.pdf; SHA256=3f2a7b2be790c0e0938d42fec1e0a0f4b53261e7ce3cccd28038071abf78b460. Title and DOI verified against the batch manifest. PDF supplied locally by the user on 2026-12-01; original download date not independently confirmed. No supplementary file was supplied under this ID; the main article establishes the recorded eligibility dimensions. Model: GPT-6; UTC timestamp: 2026-12-01T21:14:44Z. No author contact made."
+}

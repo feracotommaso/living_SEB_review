@@ -5,6 +5,41 @@ extraction_arguments <- function(args) {
   args
 }
 
+# Published correlations are a documented fallback, never synthetic individuals.
+extraction_export_published <- function(paper_id, matrix_id, cor_matrix, pair_n,
+                                        reference_n, source_locator, check_only = FALSE) {
+  stopifnot(is.matrix(cor_matrix), is.numeric(cor_matrix), nrow(cor_matrix) >= 2L,
+    nrow(cor_matrix) == ncol(cor_matrix), identical(dimnames(cor_matrix), dimnames(pair_n)),
+    identical(rownames(cor_matrix), colnames(cor_matrix)), !anyDuplicated(colnames(cor_matrix)),
+    !"age" %in% colnames(cor_matrix), all(diag(cor_matrix) == 1),
+    isTRUE(all.equal(cor_matrix, t(cor_matrix))), isTRUE(all.equal(pair_n, t(pair_n))),
+    all(is.finite(cor_matrix[!is.na(cor_matrix)])), all(abs(cor_matrix) <= 1, na.rm = TRUE),
+    length(reference_n) == 1L, is.finite(reference_n), reference_n >= 2L,
+    reference_n == floor(reference_n), nzchar(source_locator))
+  codebook_resolve_variables(colnames(cor_matrix))
+  ix <- which(upper.tri(cor_matrix), arr.ind = TRUE)
+  wf_validate_pair_ns(pair_n[ix], cor_matrix[ix], reference_n)
+  if (!any(!is.na(cor_matrix[ix]))) stop("No published correlations supplied.")
+  known <- pair_n[ix][!is.na(cor_matrix[ix])]
+  entry <- data.frame(paper_id=paper_id,matrix_id=matrix_id,n=as.character(reference_n),
+    variables=as.character(ncol(cor_matrix)),minimum_pair_n=as.character(min(known)),
+    maximum_pair_n=as.character(max(known)),
+    minimum_eigenvalue=if(anyNA(cor_matrix)) NA_character_ else as.character(min(eigen(cor_matrix,symmetric=TRUE,only.values=TRUE)$values)),
+    extraction_source="published_correlations",published_pairs=as.character(sum(!is.na(cor_matrix[ix]))),
+    unreported_pairs=as.character(sum(is.na(cor_matrix[ix]))),source_locator=source_locator)
+  if (!check_only) {
+    path <- "data/3.meta_data/extraction/summary.csv"
+    prior <- wf_read(path)
+    summary <- dplyr::bind_rows(prior[prior$matrix_id != matrix_id,,drop=FALSE],entry)
+    pairs <- data.frame(var1=rownames(cor_matrix)[ix[,1]],var2=colnames(cor_matrix)[ix[,2]],n=pair_n[ix])
+    stem <- file.path("data/3.meta_data/matrices",matrix_id)
+    wf_commit(setNames(list(data.frame(variable=rownames(cor_matrix),cor_matrix,check.names=FALSE),pairs,summary),
+      c(paste0(stem,".csv"),file.path("data/3.meta_data/pair_n",paste0(matrix_id,".csv")),path)),
+      setNames(list(as.data.frame(cor_matrix)),paste0(stem,".xlsx")))
+  }
+  invisible(entry)
+}
+
 extraction_validate_scope <- function(batch_id, paper_id, matrix_id, component_label) {
   eligibility <- codebook_csv(file.path("data/2.full_abstracting", paste0(batch_id, "_full_text_decisions.csv")))
   registry <- codebook_csv(if (file.exists("data/3.meta_data/coding/records.csv"))

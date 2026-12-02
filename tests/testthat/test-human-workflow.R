@@ -63,8 +63,9 @@ test_that("invalid edits and stale Excel cannot overwrite canonical coding", {
 
 test_that("simplified preview preserves every current scientific value", {
   result <- wf_build_results()
-  expect_equal(nrow(result$metadata), 38L)
-  expect_equal(nrow(result$review), 51L)
+  # November 2026 adds two eligible cohorts and three retained publications.
+  expect_equal(nrow(result$metadata), 40L)
+  expect_equal(nrow(result$review), 54L)
   expect_equal(nrow(wf_diff(wf_read("data/3.meta_data/meta_data/metadata.csv"), result$metadata, "matrix_id", "metadata")), 0L)
   expect_equal(nrow(wf_diff(wf_read("data/3.meta_data/review_data/review_data.csv"), result$review, "paper_id", "review")), 0L)
   expect_equal(result$metadata$n[result$metadata$matrix_id == "0150a"], 30719)
