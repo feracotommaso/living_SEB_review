@@ -1,3 +1,11 @@
+## 2026-12-02 - November release metadata
+
+- Added `.zenodo.json` with the approved November release title, version 2026.11
+  and eight discovery keywords. Preserved the authors, open access, software
+  resource type and CC BY 4.0 license from the existing project Zenodo record.
+- The title, version and description are release-specific and must be refreshed
+  before a subsequent monthly, app or workflow release.
+
 ## 2026-12-02 - November 2026 monthly database update
 
 - Imported 39 records from the 1 December Scopus/Web of Science searches;
