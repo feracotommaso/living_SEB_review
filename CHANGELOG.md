@@ -1,3 +1,10 @@
+## 2026-12-03 - App 0.3.1 release archived
+
+- Published GitHub release `app-v0.3.1` on commit `a75b25a`; Zenodo archived it
+  as [10.5281/zenodo.24783082](https://doi.org/10.5281/zenodo.24783082), with
+  matching version, tag link and ZIP. Added the version DOI to README.md and
+  INSTALLATION.md and regenerated README.html.
+
 ## 2026-12-02 - App 0.3.1 release metadata
 
 - Updated `.zenodo.json` for the software release, retaining authors and license

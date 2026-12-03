@@ -11,7 +11,7 @@ This repository contains all the open materials of the **Living SEB Skills Proje
 
 - 🔗 **Shiny app:** [https://feracotommaso.github.io/living_SEB_review/shiny-app.html](https://feracotommaso.github.io/living_SEB_review/shiny-app.html)
 - **App manual:** [HTML](https://feracotommaso.github.io/living_SEB_review/appManual/livingSEBapp_manual.html) · [PDF](https://feracotommaso.github.io/living_SEB_review/appManual/livingSEBapp_manual.pdf)
-- **Current app version:** [Living SEB App 0.3.1](https://github.com/feracotommaso/living_SEB_review/releases/tag/app-v0.3.1) (2 December 2026); its version DOI will be listed here once Zenodo archives the release
+- **Current app version:** [Living SEB App 0.3.1](https://github.com/feracotommaso/living_SEB_review/releases/tag/app-v0.3.1) · [Version DOI](https://doi.org/10.5281/zenodo.24783082) (2 December 2026)
 - **Previous archived app release:** [Living SEB App 0.2.0](https://github.com/feracotommaso/living_SEB_review/releases/tag/app-v0.2.0) · [Version DOI](https://doi.org/10.5281/zenodo.24592687) (27 November 2026)
 - 📄 **Postprint:** [https://doi.org/10.31234/osf.io/ewvuf_v2](https://doi.org/10.31234/osf.io/ewvuf_v2)
 - 📝 **Published paper:** [https://doi.org/10.1177/08902070261467477](https://doi.org/10.1177/08902070261467477)
@@ -136,6 +136,6 @@ Feraco, T., Calderan, M. & Pellegrino, G. (2026). The Living SEB Skills Project:
 The dataset is updated approximately once a month. 
 Monthly database updates receive their own releases. If no new articles are available, a no-data release will be published anyway. App and workflow releases are identified separately; `app-v0.3.1` records the app interface published on 2 December 2026, and `app-v0.2.0` the version published on 27 November 2026.
 
-Published GitHub releases are archived through the project's **Zenodo** integration. Verify the matching tag and archive after publishing. The badge at the top uses the [concept DOI](https://doi.org/10.5281/zenodo.19101246), which groups all versions. For reproducibility, cite the DOI and tag of the specific release used; the archived app release 0.2.0 is [10.5281/zenodo.24592687](https://doi.org/10.5281/zenodo.24592687).
+Published GitHub releases are archived through the project's **Zenodo** integration. Verify the matching tag and archive after publishing. The badge at the top uses the [concept DOI](https://doi.org/10.5281/zenodo.19101246), which groups all versions. For reproducibility, cite the DOI and tag of the specific release used; the archived app release 0.3.1 is [10.5281/zenodo.24783082](https://doi.org/10.5281/zenodo.24783082) and 0.2.0 is [10.5281/zenodo.24592687](https://doi.org/10.5281/zenodo.24592687).
 
 The live app loads the current published database from `main` when it starts. Save the selected analysis data and report: the app interface version alone does not identify the data used in a later session.

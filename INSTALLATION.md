@@ -53,7 +53,12 @@ outcome selection. Task self-appraisals are correctly listed as task outcomes.
 It retains the estimation settings documented above. Its manual was updated on
 2 December 2026.
 
-The published [Living SEB App 0.2.0 release](https://github.com/feracotommaso/living_SEB_review/releases/tag/app-v0.2.0)
+The [Living SEB App 0.3.1 release](https://github.com/feracotommaso/living_SEB_review/releases/tag/app-v0.3.1)
+(3 December 2026) tags commit `a75b25a`, which adds archive metadata to the
+deployed app code of `22a5356`; its Zenodo archive is
+[10.5281/zenodo.24783082](https://doi.org/10.5281/zenodo.24783082).
+
+The earlier [Living SEB App 0.2.0 release](https://github.com/feracotommaso/living_SEB_review/releases/tag/app-v0.2.0)
 records deployed commit `bbfe33d` (27 November 2026), with the updated Pages
 manual and online checks completed. Its Zenodo archive is
 [10.5281/zenodo.24592687](https://doi.org/10.5281/zenodo.24592687).
