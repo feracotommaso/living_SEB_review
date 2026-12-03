@@ -6,6 +6,45 @@ server <- function(input, output, session) {
   observeEvent(input$go_to_review,    { updateNavbarPage(session, "pages", "Review") })
   observeEvent(input$go_to_res,       { updateNavbarPage(session, "pages", "Resources") })
   observeEvent(input$go_to_refs,      { updateNavbarPage(session, "pages", "About & Citation") })
+
+  for (link in c("meta_variables_link", "sem_variables_link", "resources_variables_link")) local({
+    id <- link
+    observeEvent(input[[id]], { updateNavbarPage(session, "pages", "Explore variables") })
+  })
+  for (link in c("meta_codebook", "sem_codebook", "explorer_codebook", "resources_codebook")) local({
+    id <- link
+    output[[id]] <- downloadHandler(filename = function() "LivingSEB_variable_codebook.csv",
+      content = function(file) write.csv(as.data.frame(admcol), file, row.names = FALSE, fileEncoding = "UTF-8"))
+  })
+  observe({
+    req(identical(input$pages, "Explore variables"))
+    groups <- input$variable_groups
+    choices <- sort(unique(variable_catalog$Subgroup[!length(groups) | variable_catalog$Grouping %in% groups]))
+    updateSelectInput(session, "variable_subgroups", choices = choices,
+      selected = intersect(input$variable_subgroups, choices))
+  })
+  catalog_selection <- reactive({ variable_explorer_filter(variable_catalog, input$variable_search,
+    input$variable_groups, input$variable_subgroups) })
+  output$variable_count <- renderUI({
+    p(paste(nrow(catalog_selection()), "variables match your search and filters."))
+  })
+  output$variable_table <- DT::renderDT({
+    data <- catalog_selection()[, c("Grouping", "Subgroup", "Variable", "Definition", "Measurement", "Articles", "Code")]
+    table <- DT::datatable(data, rownames = FALSE, selection = "none", escape = TRUE,
+      options = list(pageLength = 10, scrollX = TRUE, searching = FALSE, order = list(),
+        language = list(emptyTable = "No matching variables. Adjust the search or filters.")))
+    DT::formatStyle(table, c("Variable", "Definition", "Measurement"),
+      minWidth = "180px", maxWidth = "380px", whiteSpace = "normal", verticalAlign = "top")
+  }, server = FALSE)
+  output$variable_hierarchy <- renderUI({ variable_hierarchy_ui(catalog_selection()) })
+  observeEvent(input$clear_variables, {
+    updateTextInput(session, "variable_search", value = "")
+    updateSelectInput(session, "variable_groups", selected = character())
+    updateSelectInput(session, "variable_subgroups", selected = character())
+  })
+  output$downloadVariableCatalog <- downloadHandler(
+    filename = function() "LivingSEB_variable_catalogue.csv",
+    content = function(file) write.csv(catalog_selection(), file, row.names = FALSE, fileEncoding = "UTF-8"))
   
   # META-ANALYSIS ----
   study_info <- reactive({c("download_date", "doi", "year", "age_class", "paper_id",
@@ -36,6 +75,17 @@ server <- function(input, output, session) {
     meta_prepare_effects(getMETAdata(pred_vars, input$metaOutcomes, data, study_info()))
   })
   output$metaCoverage <- renderTable({ meta_coverage_table(dm(), pred_vars, labels_app) }, digits = 0)
+  output$meta_availability <- renderUI({
+    req(meta_has_outcome())
+    data <- combined_data
+    if (length(input$age_filter)) data <- data[data$age_class %in% input$age_filter, ]
+    if (length(input$year_filter)) data <- data[data$year %in% input$year_filter, ]
+    message <- meta_availability_message(input$metaOutcomes, data, varlist$column_name,
+      pred_vars, meta_coverage(dm(), pred_vars),
+      variants = varlist$column_name[varlist$base_name == input$metaOutcomes & varlist$column_name != input$metaOutcomes],
+      labels = labels_app)
+    if (!is.null(message)) div(class = "alert alert-info", role = "status", message)
+  })
   metaStudyTab <- reactive({ meta_sample_table(dm()) })
   output$metaStudy_table <- DT::renderDT({
     data <- metaStudyTab()
@@ -49,8 +99,10 @@ server <- function(input, output, session) {
   output$studycount_banner <- renderUI({
     coverage <- meta_coverage(dm(), pred_vars)
     messages <- character()
-    if (any(coverage$k < 2)) messages <- c(messages,
-      paste("Fewer than two usable matrices:", paste(labels_app[coverage$skill[coverage$k < 2]], collapse = ", ")))
+    if (any(coverage$k > 0) && any(coverage$k < 2)) messages <- c(messages,
+      paste0("At least two usable matrices are required per skill. Insufficient coverage for: ",
+        paste(labels_app[coverage$skill[coverage$k < 2]], collapse = ", "),
+        ". An article can appear in the table even when its single matrix is insufficient for estimation."))
     if (any(coverage$unusable > 0)) messages <- c(messages,
       "Some observed values cannot be analyzed. The CSV identifies invalid correlations or reference Ns; source values are retained.")
     if (!length(messages)) return(NULL)
@@ -82,6 +134,8 @@ server <- function(input, output, session) {
     identical(metaAnalysis()$selection, meta_selection())})
   output$meta_run_status <- renderUI({
     if (!meta_has_outcome()) return(helpText("Select an outcome and, optionally, age/year filters to view the available data."))
+    if (!any(meta_coverage(dm(), pred_vars)$k >= 2))
+      return(helpText("No skill has at least two usable matrices for this selection. Inspect coverage below or choose another outcome or set of filters."))
     if (!isTruthy(input$meta_analysis)) return(helpText("Check coverage, then open Meta results and run the meta-analysis."))
     run <- metaAnalysis()
     if (!identical(run$selection, meta_selection()))
@@ -456,7 +510,8 @@ server <- function(input, output, session) {
       p(sprintf('Detailed coding available for %d of %d articles. These filters search the coded articles; the complete list remains available without filters.',
         sum(!is.na(review$main_objective)&nzchar(review$main_objective)),nrow(review))),
       selectInput('review_constructs','Analyzed constructs (any selected):',choices=choices,multiple=TRUE),
-      tags$details(tags$summary('More filters: context, measurement, contribution and design'),
+      tags$details(tags$summary('More filters: country, context, measurement, contribution and design'),
+        selectInput('review_country','Country (any selected):',choices=sort(unique(review_coding_tokens(review$country))),multiple=TRUE),
         selectInput('review_context','Sample context:',choices=c(tokens('sample_context'),'Not yet assessed'),multiple=TRUE),
         selectInput('review_measurement','SEB measurement:',choices=c(tokens('seb_measurement'),'Not yet assessed'),multiple=TRUE),
         selectInput('review_contribution','Scientific contribution:',choices=c(tokens('study_contribution'),'Not yet assessed'),multiple=TRUE),
@@ -466,7 +521,7 @@ server <- function(input, output, session) {
     # Inputs from UI
     topLab    <- input$topics
     subLab    <- input$subtopics
-    filtTopic <- input$filtTopic
+    filtTopic <- intersect(input$filtTopic, spec_top_list())
     # Expand labels to actual topic names
     topics <- if (is.null(topLab) || !length(topLab)) NULL else
       unique(topics_list$Broad_topic[topics_list$Broad_topic_labs %in% topLab])
@@ -478,7 +533,8 @@ server <- function(input, output, session) {
     search_data <- review_search_data(review, input$review_search, admcol, topics_list, combined_data)
     makeReviewTable(subtopics = subtopics, topics = topics, data = search_data,
       constructs=input$review_constructs,context=input$review_context,measurement=input$review_measurement,
-      contribution=input$review_contribution,design=input$review_design)
+      contribution=input$review_contribution,design=input$review_design,
+      topic_match = if (is.null(input$topic_match)) "any" else input$topic_match, countries = input$review_country)
   })
   # Disable download if nothing to download
   shinyjs::disable("downloadFiltered")
@@ -495,6 +551,7 @@ server <- function(input, output, session) {
   output$revTable <- DT::renderDT({
     articles <- review_articles()
     data <- review_browser_data(articles, input$review_columns, admcol, topics_list, combined_data)
+    if ("Country" %in% names(data)) data$Country <- vapply(data$Country, review_country_preview, character(1))
     doi <- doi_code(articles$doi[match(data$Code, articles$paper_id)])
     data$Code <- vapply(seq_len(nrow(data)), function(i) {
       code <- data$Code[i]
@@ -557,6 +614,7 @@ server <- function(input, output, session) {
       if (!nrow(samples)) return(text(name))
       values <- unique(as.character(samples[[name]]))
       values <- values[!is.na(values) & nzchar(trimws(values))]
+      if (name == "country") values <- unique(trimws(unlist(strsplit(values, ";", fixed = TRUE))))
       if (length(values)) paste(values, collapse = "; ") else "Not reported"
     }
     matrix_table <- NULL
@@ -570,6 +628,7 @@ server <- function(input, output, session) {
             tags$td(if (is.na(value) || !nzchar(as.character(value))) "Not reported" else as.character(value)))))))
     }
     doi <- text("doi")
+    countries <- sample_text("country")
     doi_url <- if (grepl("^https?://doi\\.org/", doi)) doi else
       if (grepl("^10\\.[0-9]{4,9}/", doi)) paste0("https://doi.org/", doi) else NULL
     bslib::card(
@@ -590,8 +649,13 @@ server <- function(input, output, session) {
         p(tags$strong("SEB instruments: "), sample_text("seb_measure")),
         p(tags$strong("Instrument format/version: "), sample_text("seb_measure_type")),
         field("SEB measurement", "seb_measurement"),
-        field("Sample context", "sample_context"), p(tags$strong("Country: "), sample_text("country")),
-        tags$details(tags$summary("Abstract"), p(text("abstract"))),
+        field("Sample context", "sample_context"),
+        if (nchar(countries) > 350L) tags$details(class = "model-details",
+          tags$summary("Reported countries / territories"), div(class = "model-details-body", p(countries))) else
+          p(tags$strong("Country: "), countries),
+        if (is.na(article$abstract) || !nzchar(trimws(article$abstract))) p("Abstract not available.") else
+          tags$details(class = "model-details article-abstract", tags$summary("Abstract"),
+            div(class = "model-details-body", p(text("abstract")))),
         if (nrow(samples)) tagList(h4("Included quantitative matrices"), matrix_table,
           helpText("Reference N is the coded sample size; available N can vary between correlations. Matrices may include documented sample overlaps.")),
         hr(), h4("Data access and coding notes"),
@@ -618,7 +682,8 @@ server <- function(input, output, session) {
     updateTextInput(session, "review_search", value = "")
     updateSelectInput(session, "topics",    selected = character(0))
     updateSelectInput(session, "subtopics", selected = character(0))
-    for(id in c('review_constructs','review_context','review_measurement','review_contribution','review_design'))
+    updateRadioButtons(session, "topic_match", selected = "any")
+    for(id in c('review_constructs','review_context','review_measurement','review_contribution','review_design','review_country'))
       updateSelectInput(session,id,selected=character(0))
     if ("filtTopic" %in% names(input)) {
       updateSelectInput(session, "filtTopic", selected = character(0))

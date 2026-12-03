@@ -3,7 +3,7 @@ wf_coding_dir <- "data/3.meta_data/coding"
 wf_records_path <- file.path(wf_coding_dir, "records.csv")
 wf_coding_path <- file.path(wf_coding_dir, "coding.xlsx")
 wf_context <- c("batch_id", "screening_record_id", "component_label", "sample_label", "occasion_label", "occasion_role", "change_note",review_coding_fields())
-wf_paper_fields <- c(setdiff(coding_article_fields(), "notes"),review_coding_fields(),'study_design')
+wf_paper_fields <- c(setdiff(coding_article_fields(), "notes"),review_coding_fields(),'study_design','country')
 wf_sample_fields <- c("component_label", "sample_label", "occasion_label", "occasion_role", coding_sample_fields(), "review_topics", "exclusion_meta", "change_note")
 
 wf_coding_views <- function(records) {
@@ -17,6 +17,10 @@ wf_coding_views <- function(records) {
     v<-unique(review_coding_tokens(records$study_design[records$paper_id==id]))
     if(length(v))paste(v,collapse='; ') else NA_character_
   },character(1))
+  papers$country <- vapply(papers$paper_id, function(id) {
+    values <- unique(review_coding_tokens(records$country[records$paper_id == id]))
+    if (length(values)) paste(values, collapse = "; ") else NA_character_
+  }, character(1))
   samples <- records[records$final_decision %in% c("both", "meta"), c("paper_id", "sample_id", "matrix_id", wf_sample_fields), drop = FALSE]
   catalog<-codebook_csv('data/matrix_codebook.csv')
   constructs<-lapply(seq_len(nrow(papers)),function(i){
@@ -46,7 +50,7 @@ wf_export_coding <- function(force = FALSE) {
   instructions <- data.frame(azione = c("Articoli", "Campioni", "Note", "Correzioni", "Nuovi campioni", "Fonti", "Importare"),
     istruzione = c("Celle gialle modificabili. Gli identificativi e la decisione di screening si aggiornano tramite il lotto.",
       "Una riga per campione quantitativo. Restano visibili le righe storiche incomplete, senza inventare dati.",
-      "Articoli: note dei review-only. Campioni: note scientifiche della singola matrice. I dati storici review-only sono conservati nel CSV per compatibilita, senza nuove estrazioni.",
+      "Articoli: note e paesi dei review-only. Campioni: note scientifiche e paesi della singola matrice. Paesi multipli separati da punto e virgola. I dati storici review-only sono conservati senza nuove estrazioni quantitative.",
       "Inserisci una breve motivazione in change_note per le correzioni. Una modifica di un campo articolo vale per tutti i suoi campioni; le modifiche esplicite nel foglio campioni hanno precedenza.",
       "Usa aggiungi_campione(): gli ID vengono assegnati da R. Non aggiungere o cancellare righe direttamente nell'Excel.",
       "Registra URL, percorso locale, data nota o sconosciuta e provenienza in fonti. Evidenze riporta pagine e motivazioni della codifica.",
@@ -130,6 +134,8 @@ wf_import_coding <- function(save = TRUE) {
     if (field == "notes" && papers$final_decision[i] %in% c("both", "meta")) stop("Inserisci le note quantitative nel foglio campioni: ", papers$paper_id[i])
     if(field=='study_design' && papers$final_decision[i]%in%c('both','meta'))
       stop('Modifica il disegno delle componenti nel foglio campioni; la vista articolo ne mostra l\'insieme: ',papers$paper_id[i])
+    if(field=='country' && papers$final_decision[i]%in%c('both','meta'))
+      stop('Modifica i paesi nel foglio campioni; la vista articolo ne mostra l\'insieme: ',papers$paper_id[i])
     after[[field]][after$paper_id == papers$paper_id[i]] <- papers[[field]][i]
   }
   for (i in seq_len(nrow(samples))) for (field in wf_sample_fields) {
@@ -283,7 +289,7 @@ wf_import_article <- function(path, batch) {
     if (is.na(letter)) stop("Piu di 26 campioni.")
     for (field in c(coding_sample_fields(), "component_label", "sample_label", "occasion_label", "occasion_role")) r[[field]] <- as.character(coding_flat(s[[field]]))
     r$notes <- paste(na.omit(c(as.character(coding_flat(obj$article$notes)), as.character(coding_flat(s$notes)))), collapse = " ")
-    if (length(s$country) > 1) r$country <- "mixed"
+    # coding_flat() preserves multiple countries as a semicolon-separated list.
     r$sample_id <- letter; r$matrix_id <- paste0(obj$paper_id, letter); rows[[i]] <- r
   }
   after <- dplyr::bind_rows(records[records$paper_id != obj$paper_id, ], dplyr::bind_rows(rows))

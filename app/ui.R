@@ -42,6 +42,18 @@ ui <- navbarPage(
     .brief-summary-body { padding:14px 18px; }
     .brief-summary p { line-height:1.6; }
     .brief-summary li { margin-bottom:6px; overflow-wrap:anywhere; }
+    .variable-guide { font-size:0.92em; color:#586571; margin:4px 0 16px; }
+    .variable-guide a { text-decoration:underline; }
+    .variable-branch { margin:12px 0; }
+    .variable-branch > summary { cursor:pointer; font-weight:600; padding:6px 0; list-style:none; }
+    .variable-branch > summary::-webkit-details-marker { display:none; }
+    .variable-branch > summary::before { content:'›'; display:inline-block; margin-right:9px; font-size:20px; line-height:1; }
+    .variable-branch[open] > summary::before { transform:rotate(90deg); }
+    .variable-branch > summary:focus-visible { outline:2px solid #517c9c; outline-offset:3px; }
+    .variable-branch .variable-branch { margin-left:22px; }
+    .variable-branch li { margin:12px 0; }
+    .variable-branch p { margin:4px 0; }
+    .article-abstract { margin:16px 0; }
     #revTable td:first-child > a { white-space:nowrap; font-weight:600; text-decoration:underline; }
     #revTable td:first-child > a::after { content:'↗'; margin-left:3px; font-size:0.85em; }
     #revTable tr.selected td:first-child > a { color:inherit; }
@@ -61,6 +73,7 @@ ui <- navbarPage(
       "Use the curated data to explore the literature and plan analyses. Check sample overlap, coverage and measurement choices before a dedicated meta-analysis."
     ),
     h1("Explore the Living SEB database", align = "left"),
+    if (nzchar(local_data_root)) helpText("Local preview using local data. These changes have not been published."),
     p(
       "Explore peer-reviewed research on SEB skills: run classic meta-analyses of correlations, ",
       "estimate meta-analytic SEMs, and browse/download curated literature subsets."
@@ -147,6 +160,9 @@ ui <- navbarPage(
                    selectInput("outcomeTopics", "Select the broad outcome grouping:",
                                choices = c("Select a grouping" = "", meta_outcome_groups), selected = ""),
                    uiOutput("dynamic_outcome_select"),
+                   div(class = "variable-guide", "For groupings and definitions: ",
+                     actionLink("meta_variables_link", "Explore variables"), " · ",
+                     downloadLink("meta_codebook", "Codebook (CSV)")),
                    selectInput("age_filter","Filter by age",
                                choices = unique(combined_data$age_class),
                                multiple = TRUE),
@@ -164,6 +180,7 @@ ui <- navbarPage(
           tabPanel(
             "Summary",
             h4("Coverage by skill"),
+            uiOutput("meta_availability"),
             tableOutput("metaCoverage"),
             helpText("Invalid values counts observed correlations with non-finite r, r outside −1 < r < 1, or a non-finite reference N / N ≤ 3. Ordinary missing correlations are not counted. See analysis_status in the CSV for the reason."),
             helpText("Ns are the reference sizes already coded for each matrix. Their sum is not a count of unique people; available N can vary by correlation and some samples overlap."),
@@ -237,6 +254,9 @@ ui <- navbarPage(
                                variable_search_choices(varlist[!(varlist$Topic %in% c("SKILLS", "TRAITS", "BESSI-based SEB skills", "Personality traits")) |
                                  varlist$broad == "BESSI-based tasks",], alphabetical = TRUE),
                                multiple = TRUE ),
+                   div(class = "variable-guide", "For groupings and definitions: ",
+                     actionLink("sem_variables_link", "Explore variables"), " · ",
+                     downloadLink("sem_codebook", "Codebook (CSV)")),
                    selectInput("age_filter_masem","Filter by age",
                                choices = unique(combined_data$age_class),
                                multiple = TRUE),
@@ -302,7 +322,7 @@ ui <- navbarPage(
                 "
 # ADD THE REGRESSIONS YOU WANT TO ESTIMATE
 # Regression coefficients as 'y ~ x1 + x2'
-academicachievement ~ selfmanagement + socialengagement + conscientiousness + extraversion
+# Example: academicachievement ~ selfmanagement + socialengagement + conscientiousness + extraversion
 
 # OPTIONAL COVARIANCES CAN BE ENTERED EXPLICITLY OR ADDED WITH THE CHECKBOX
 # Covariances as 'x1 ~~ x2'
@@ -365,6 +385,8 @@ academicachievement ~ selfmanagement + socialengagement + conscientiousness + ex
                                choices = unique(topics_list$Topic_labs),
                                multiple = TRUE ),
                    uiOutput("dynamic_topic_select"),
+                   radioButtons("topic_match", "Match selected specific topics:",
+                     choices = c("At least one (OR)" = "any", "All (AND)" = "all"), selected = "any"),
                    uiOutput('review_coding_filters'),
                    actionButton("clean_rev", "Clean selection",
                                 style="color: #fff; background-color: black; border-color: black"),
@@ -386,6 +408,29 @@ academicachievement ~ selfmanagement + socialengagement + conscientiousness + ex
       )
   ), #END PAGE REVIEW
 
+  tabPanel(
+    title = "Explore variables",
+    sidebarLayout(
+      sidebarPanel(
+        h3("Find a variable"),
+        textInput("variable_search", "Search variables:", placeholder = "Name, definition, synonym or code"),
+        selectInput("variable_groups", "Broad grouping:", choices = sort(unique(variable_catalog$Grouping)), multiple = TRUE),
+        selectInput("variable_subgroups", "Subgroup:", choices = sort(unique(variable_catalog$Subgroup)), multiple = TRUE),
+        actionButton("clear_variables", "Clear filters"), br(), br(),
+        downloadButton("downloadVariableCatalog", "Download variable catalogue"),
+        p(downloadLink("explorer_codebook", "Download codebook (CSV)"))),
+      mainPanel(
+        h3("Variables and definitions"),
+        p("Explore the codebook groupings, operational definitions and measurement variants. ",
+          "Article and matrix counts describe reported correlations across the whole quantitative database, before analysis filters. ",
+          "They do not guarantee that a particular variable pair or model can be estimated."),
+        helpText("* Standard self-report is the unsuffixed BESSI coding convention. Some historical matrices retain unsuffixed informant measures; consult article notes. Registered variants remain separate."),
+        uiOutput("variable_count"),
+        tabsetPanel(
+          tabPanel("Table", DT::DTOutput("variable_table")),
+          tabPanel("Hierarchy", uiOutput("variable_hierarchy"))),
+        helpText("The catalogue download also includes codes, synonyms, notes and coverage with the five standard BESSI domains. Review-only constructs can have zero quantitative articles.")))) ,
+
 # ---------------------------------------------------------------------------------------------------------------- #
 
 ## RESOURCES ####
@@ -400,6 +445,8 @@ academicachievement ~ selfmanagement + socialengagement + conscientiousness + ex
         p(tags$a("R analysis tutorials", href = "https://github.com/feracotommaso/living_SEB_review/tree/main/tutorialAnalysis",
           target = "_blank", rel = "noopener"), " - simple scripts for local meta-analysis and one-stage MASEM."),
         h4("Data, methods and results"),
+        p(actionLink("resources_variables_link", "Explore variables and definitions"), " · ",
+          downloadLink("resources_codebook", "Codebook (CSV)")),
         p(tags$a("GitHub repository, codebooks and data", href = "https://github.com/feracotommaso/living_SEB_review/",
           target = "_blank", rel = "noopener"), " - CSV data and XLSX companions for human review."),
         p(tags$a("Living results and database overview", href = "https://feracotommaso.github.io/living_SEB_review/paper/livingSEBresults.html",

@@ -135,7 +135,7 @@ coding_build_batch <- function(batch_id, base = "data/3.meta_data/coding") {
         samples[[length(samples) + 1L]] <- sample
         for (f in coding_sample_fields()) out[[f]] <- coding_flat(s[[f]])
         out$notes <- paste(na.omit(c(coding_flat(obj$article$notes), coding_flat(s$notes))), collapse = " ")
-        if (length(s$country) > 1L) out$country <- "mixed"
+        # Preserve the source's explicit country list in the canonical CSV too.
         out$sample_id <- sample$sample_id; out$matrix_id <- sample$matrix_id
       }
       exports[[length(exports) + 1L]] <- out

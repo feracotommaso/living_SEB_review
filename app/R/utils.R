@@ -330,14 +330,16 @@ make_osmasem_summary <- function(tab,
 
 # Review filtering and bibliography helpers used by the app.
 makeReviewTable <- function(topics = NULL, subtopics = NULL, data = review, topics_df = topics_list,
-                           constructs=NULL,context=NULL,measurement=NULL,contribution=NULL,design=NULL) {
+                           constructs=NULL,context=NULL,measurement=NULL,contribution=NULL,design=NULL,
+                           topic_match = c("any", "all"), countries = NULL) {
+  topic_match <- match.arg(topic_match)
   library(dplyr)
   library(tidyr)
   library(stringr)
   # OR within each selected field; AND between fields. Old deployments lacking
   # expanded columns remain usable until the new data release is published.
   filters<-list(constructs_analyzed=constructs,sample_context=context,seb_measurement=measurement,
-    study_contribution=contribution,study_design=design)
+    study_contribution=contribution,study_design=design,country=countries)
   for(f in names(filters)) {
     selected<-filters[[f]]
     if(is.null(selected)||!length(selected))next
@@ -350,30 +352,16 @@ makeReviewTable <- function(topics = NULL, subtopics = NULL, data = review, topi
   }
   topics_df<-topics_df[!is.na(topics_df$Topic)&nzchar(topics_df$Topic),,drop=FALSE]
 
-  # Step 1: Expand the review_topics into separate rows
-  review_expanded <- data %>%
-    mutate(id = row_number()) %>%
-    separate_rows(review_topics, sep = ";\\s*") %>%
-    mutate(review_topics = str_trim(review_topics))
-
-  # Step 2: Join with topics_list to get Broad_topic
-  review_with_broad <- review_expanded %>%
-    left_join(topics_df, by = c("review_topics" = "Topic"))
-
-  # Step 3: Apply correct filtering logic
-  filtered <- review_with_broad %>%
-    filter(
-      (is.null(topics) & is.null(subtopics)) |
-      (!is.null(topics) & is.null(subtopics) & Broad_topic %in% topics) |
-      (is.null(topics) & !is.null(subtopics) & review_topics %in% subtopics) |
-      (!is.null(topics) & !is.null(subtopics) & Broad_topic %in% topics & review_topics %in% subtopics)
-    )
-
-  # Step 4: Return original dataframe rows based on matched IDs
-  result <- data %>%
-    mutate(id = row_number()) %>%
-    filter(id %in% filtered$id) %>%
-    dplyr::select(-id)
+  # Match all requested specific topics on the complete article, not on separate
+  # expanded rows. Other fields intersect this result; broad topics use OR.
+  keep <- vapply(data$review_topics, function(value) {
+    codes <- if (is.na(value)) character() else trimws(strsplit(value, ";", fixed = TRUE)[[1]])
+    broad <- topics_df$Broad_topic[match(codes, topics_df$Topic)]
+    broad_ok <- !length(topics) || any(broad %in% topics)
+    specific_ok <- !length(subtopics) || if (topic_match == "all") all(subtopics %in% codes) else any(codes %in% subtopics)
+    broad_ok && specific_ok
+  }, logical(1))
+  result <- data[keep, , drop = FALSE]
 
   # Step 4: Review Table
   revInfo <- c("paper_id","author_et_al","year","title",

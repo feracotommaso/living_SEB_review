@@ -38,6 +38,7 @@ review_browser_data <- function(data, columns, variables, topics, samples = NULL
     for (i in seq_len(nrow(data))) {
       values <- unique(as.character(samples[[field]][as.character(samples$paper_id) == data$paper_id[i]]))
       values <- values[!is.na(values) & nzchar(trimws(values))]
+      if (field == "country") values <- unique(trimws(unlist(strsplit(values, ";", fixed = TRUE))))
       if (length(values)) data[[field]][i] <- paste(values, collapse = "; ")
     }
   }
@@ -56,4 +57,12 @@ review_search_data <- function(data, query, variables, topics, samples = NULL) {
   text <- apply(display, 1, paste, collapse = " ")
   keep <- grepl(tolower(trimws(query)), tolower(text), fixed = TRUE)
   data[as.character(data$paper_id) %in% display$Code[keep], , drop = FALSE]
+}
+
+review_country_preview <- function(value, limit = 8L) {
+  if (is.na(value) || nchar(value) <= 300L) return(value)
+  countries <- unique(trimws(strsplit(value, ";", fixed = TRUE)[[1]]))
+  if (length(countries) <= limit) return(value)
+  paste0(paste(head(countries, limit), collapse = "; "),
+    "; … (full list in article details)")
 }

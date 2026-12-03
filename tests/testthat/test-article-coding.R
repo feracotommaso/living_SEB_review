@@ -61,6 +61,17 @@ test_that("pilot extracts only the eligible component and analytic sample", {
   expect_error(coding_validate_artifact(invalid, eligibility, topics), "source changed")
 })
 
+test_that("multiple participant countries survive the legacy CSV export", {
+  base <- tempfile(); dir.create(file.path(base, "artifacts", "2026-10"), recursive = TRUE)
+  file.copy(artifact_paths, file.path(base, "artifacts", "2026-10"))
+  path <- file.path(base, "artifacts", "2026-10", "0145.json")
+  obj <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+  obj$samples[[1]]$country <- as.list(c("Italy", "Germany"))
+  jsonlite::write_json(obj, path, auto_unbox = TRUE, pretty = TRUE, null = "null")
+  result <- coding_build_batch("2026-10", base)
+  expect_identical(result$legacy_export$country[result$legacy_export$paper_id == "0145"], "Italy; Germany")
+})
+
 test_that("sample IDs survive rebuilds and incomplete artifacts cannot overwrite results", {
   base <- tempfile(); dir.create(file.path(base, "artifacts", "2026-10"), recursive = TRUE)
   file.copy(artifact_paths, file.path(base, "artifacts", "2026-10"))

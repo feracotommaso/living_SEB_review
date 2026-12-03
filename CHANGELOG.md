@@ -1,3 +1,22 @@
+## 2026-12-03 - Variable catalogue and clearer review browsing
+
+- Added a searchable variable catalogue with operational definitions, measurement
+  variants, quantitative coverage and an expandable grouping/subgroup hierarchy.
+  Both analysis pages link to the catalogue and downloadable codebook.
+- Explained absent standard-domain correlations separately from absent variables
+  and sparse coverage. Kept MetaSEM selection free across groupings; commented
+  the model example so its personality predictors do not enter a user's model.
+- Added OR/AND matching for specific review topics, a country filter and visible
+  abstract disclosure boxes. Long country lists remain complete in exports and
+  expand in article details.
+- Recovered country lists for six previously mixed articles with source evidence
+  and explicit geographical unknowns; reviewed public notes with an exact
+  before/after audit. CSV/XLSX integration and the local manual backup are synced;
+  all correlations, reference Ns and matrix files are unchanged.
+- Preserved explicit multiple-country lists in both coding import routes and
+  enabled review-only country edits in the general workbook. Updated the manual
+  and regression tests. This is a regular code/data update, without a new release.
+
 ## 2026-12-03 - App 0.3.1 release archived
 
 - Published GitHub release `app-v0.3.1` on commit `a75b25a`; Zenodo archived it
