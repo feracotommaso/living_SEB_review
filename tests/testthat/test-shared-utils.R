@@ -9,7 +9,10 @@ test_that('local and standalone app entry points load the same functions', {
   withr::with_dir(bundle, sys.source('R/utils.R', envir = app))
   expected <- c('load_xlsx_url', 'data_combine', 'sem_results_df', 'augment_lavaan_model',
     'make_osmasem_summary', 'makeReviewTable', 'generateBib', 'doi_code', 'doi_links', 'report_table',
-    'correlation_pair_key', 'getSEMdata', 'getMETAdata')
+    'correlation_pair_key', 'getSEMdata', 'getMETAdata',
+    # Deterministic result summaries shared by the app and its reports (app 0.3.0).
+    'brief_content', 'brief_direction', 'brief_label', 'brief_list', 'brief_number',
+    'brief_panel', 'brief_result', 'brief_words', 'report_brief')
   expect_setequal(ls(local), expected)
   expect_setequal(ls(app), expected)
   for (name in expected) {

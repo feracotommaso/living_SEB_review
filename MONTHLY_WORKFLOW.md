@@ -138,7 +138,7 @@ analizzati anche senza un nuovo campione. Lascia vuoto ciò che non è ancora
 esaminato; `Not reported` e `Not applicable` hanno significati distinti.
 La revisione procede articolo per articolo: i campi vuoti non significano che
 un costrutto sia assente. I nuovi filtri della review nell'app riportano la
-copertura della codifica. La codifica ampliata dei 51 articoli attuali è completa. Per i nuovi inserimenti si applicano gli stessi campi e criteri.
+copertura della codifica. La codifica ampliata è completa per tutti gli articoli inclusi nella review. Per i nuovi inserimenti si applicano gli stessi campi e criteri.
 
 `Development/change` comprende anche desideri, motivazioni e credenze sul cambiamento: non implica di per sé un cambiamento osservato nel tempo. La distinzione resta in `study_design`. In `open_data` usa un link oppure `Available on request`, `Not publicly available`, `Not reported`, `Not applicable`, secondo la fonte. Gli indicatori a singolo item sono qualificati nelle note/evidenze.
 
@@ -286,7 +286,7 @@ temporanea senza eseguire le analisi; non usare questi output di prova come pape
 | Correlazione trascritta male | Correggi la trascrizione collegata alla fonte e riesegui lo script | Anteprima, aggiornamento con motivo |
 | Decisione di eleggibilità | Riapri il caso nel lotto full text | Importa screening, poi `prepara_codifica(lotto)` e aggiornamento |
 
-L'audit dei 30 articoli quantitativi attivi è concluso. Per il workflow corrente usa lo script articolo richiamato da `estrai_articolo()`: alcuni script esportano correzioni approvate, altri verificano soltanto gli output esistenti. Il comportamento è indicato nei commenti dello script e in `scripts/extraction/README.md`; `verifica_soltanto = TRUE` non salva nulla. Per esempio, `estrai_articolo("0120")` esporta lo scoring BESSI corretto, mentre gli script di 0013 e 0018 aggiornano soltanto l'audit.
+L'audit dei 30 articoli quantitativi attivi al 27 novembre 2026 è concluso; gli articoli aggiunti dopo hanno già script conformi alla procedura corrente. Per il workflow corrente usa lo script articolo richiamato da `estrai_articolo()`: alcuni script esportano correzioni approvate, altri verificano soltanto gli output esistenti. Il comportamento è indicato nei commenti dello script e in `scripts/extraction/README.md`; `verifica_soltanto = TRUE` non salva nulla. Per esempio, `estrai_articolo("0120")` esporta lo scoring BESSI corretto, mentre gli script di 0013 e 0018 aggiornano soltanto l'audit.
 
 0013 rimane nella review e la sua matrice è conservata come storico: nelle analisi il campione condiviso è rappresentato da 0048. L'N storico 840 e la discrepanza con le 897 righe originali restano documentati, senza contribuire alla ponderazione quantitativa corrente. La codifica si corregge nell'Excel generale e l'integrazione passa da `workflow.R`.
 
@@ -385,7 +385,7 @@ dagli autori e aggiornano solo l'audit: non ci sono dati individuali utilizzabil
 Per 0141 il sesso storico è confermato dall'utente tramite email degli autori;
 per 0128 l'utente mantiene il contrasto cis-man con nota esplicita: la matrice
 è invariata e `sex` non va interpretato come confronto soltanto donne-uomini.
-L'audit ha esaminato tutti i 30 articoli quantitativi attivi e le 38 matrici;
+L'audit ha esaminato tutti i 30 articoli quantitativi e le 38 matrici attivi al 27 novembre 2026;
 i limiti di fonte e le dipendenze documentate non sono considerati risolti per
 il solo fatto di aver completato l'esame.
 **0034 è ora migrato:** `estrai_articolo("0034")` esporta i due mapping SNS
@@ -395,7 +395,7 @@ precedente. Per 0030 la decisione è mantenere entrambi i campioni e gli N
 invariati, annotando la sovrapposizione. Il dettaglio è in
 `scripts/extraction/README.md`.
 
-La migrazione iniziale è stata confrontata con il checkpoint di 39 campioni e 51 articoli, con gli stessi valori. Dopo la decisione del 13 novembre di rappresentare una sola volta il campione 0013/0048, gli output correnti hanno 38 matrici, 30 articoli quantitativi e 51 articoli nella review. La prova 0150 ha riprodotto gli stessi CSV individuali e della matrice: N=30719, 38 variabili, N per coppia 29244–30719, dopo l'esclusione dei 596 partecipanti sovrapposti. La matrice conserva il piccolo autovalore negativo già documentato.
+La migrazione iniziale è stata confrontata con il checkpoint di 39 campioni e 51 articoli, con gli stessi valori. Dopo la decisione del 13 novembre di rappresentare una sola volta il campione 0013/0048, gli output di quel momento avevano 38 matrici, 30 articoli quantitativi e 51 articoli nella review (i conteggi correnti sono in `last_update.xlsx` e in `search_results_history.csv`). La prova 0150 ha riprodotto gli stessi CSV individuali e della matrice: N=30719, 38 variabili, N per coppia 29244–30719, dopo l'esclusione dei 596 partecipanti sovrapposti. La matrice conserva il piccolo autovalore negativo già documentato.
 
 La riga storica `0050` senza suffisso non ha una propria matrice: le due matrici attive dello studio sono `0050a` e `0050b`, entrambe esaminate e aggiornate secondo le decisioni approvate. Anche `0053a` e `0053b` restano righe storiche senza file di matrice e non contribuiscono alle analisi; le cinque matrici disponibili di 0053 sono state verificate. Queste righe possono quindi comparire tra le segnalazioni di matrice mancante in `last_update.xlsx`: non indicano che l'audit dei 38 file attivi sia ancora da completare. `0013a` e `0104a` sono conservate ma escluse dagli output quantitativi secondo le decisioni registrate.
 

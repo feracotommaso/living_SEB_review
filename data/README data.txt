@@ -1,3 +1,7 @@
+HISTORICAL DOCUMENT - procedure used before October 2026 (manual screening with Rayyan).
+The current procedure is described in MONTHLY_WORKFLOW.md at the repository root.
+The historical scripts mentioned below are kept for reference only.
+
 ------------------------------------------------------------------------------
 0.bib_download includes the bib files downloaded from scopus and wos
 	- After downloading, they are uploaded in Ryyan for duplicates removal

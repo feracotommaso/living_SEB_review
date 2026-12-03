@@ -1,6 +1,6 @@
 {
-  "title": "Living SEB Database — November 2026 (2026.11)",
-  "version": "2026.11",
+  "title": "Living SEB App 0.3.1",
+  "version": "0.3.1",
   "upload_type": "software",
   "creators": [
     {
@@ -21,7 +21,10 @@
     "correlation matrices",
     "psychometrics",
     "open science",
-    "reproducible research"
+    "reproducible research",
+    "Shiny",
+    "metaSEM",
+    "meta-analytic structural equation modeling"
   ],
-  "description": "<p>November 2026 monthly update of the Living SEB Skills database, based on Scopus and Web of Science searches performed on 1 December 2026.</p><p>39 records were imported, 13 duplicates removed, 26 records screened by title and abstract, and 13 full texts assessed. Three publications were retained: one review-only article (0151) and two review/meta articles (0154 and 0156).</p><p>The cumulative database contains 54 review articles and 40 quantitative samples. This release adds 71 published correlation coefficients in matrices 0154a and 0156a, reproducible extraction scripts, source evidence and updated codebooks. The 31 unreported correlations in 0156a remain missing. Reference Ns are 700 and 133, respectively. Pair Ns are retained as technical provenance; metaSEM receives one reference N per matrix.</p><p>All pre-existing scientific values are unchanged. Full-text and complete repository tests passed, and the local manual backup was reproduced and verified. Private individual data, PDF originals and local backups are excluded from the public archive. App model settings are unchanged.</p>"
+  "description": "<p>Living SEB web app, interface version 0.3.1, published and verified online on 2 December 2026. The app supports correlation meta-analysis, one-stage meta-analytic structural equation modeling (MetaSEM), and exploration of the curated SEB literature.</p><p>This software release introduces concise deterministic result summaries capped at 100 words, with domain bullets for correlation meta-analysis and outcome/factor-focused summaries for complex MetaSEM models. Summaries retain uncertainty, distinguish parameter types, and are consistent across copying and HTML reports. Results in brief boxes start expanded and can be collapsed.</p><p>The interface now starts correlation meta-analysis without a selected grouping or outcome, reveals analysis panels after selection, and lists grouping and variable labels alphabetically. Task self-appraisals are correctly listed as task outcomes; complete canonical variable IDs prevent phantom domain variants. The HTML/PDF manual and regression tests are updated.</p><p>The deployed application code is commit 22a5356d92aa8065c53ef00192e2933f076097af; the release adds archive metadata without changing that app code. App, MetaSEM, variable-menu and codebook tests passed. Online checks verified startup, selectors, both analyses, disclosure boxes, copying, and complete reports exported with boxes closed. Model settings and scientific values are unchanged.</p><p>The repository snapshot includes 54 review articles and 40 correlation matrices from 32 quantitative articles. The live app loads the current published database from the main branch at startup, so retain exported data and reports to document an analysis. Monthly database releases are versioned separately. Private individual data, PDF originals and local backups are excluded from this public archive.</p>"
 }

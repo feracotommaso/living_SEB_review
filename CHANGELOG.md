@@ -1,3 +1,15 @@
+## 2026-12-02 - App 0.3.1 release metadata
+
+- Updated `.zenodo.json` for the software release, retaining authors and license
+  and adding Shiny/MetaSEM discovery terms. The deployed app remains commit
+  `22a5356`; this metadata update does not change application code or data.
+- Updated the shared-utils regression test with the result-summary helpers
+  (`brief_*`, `report_brief`) added in 0.3.0; the complete test suite passes.
+- README lists app 0.3.1 as the current interface; README.html regenerated.
+- Restored the Windows locale and one-time import notes in the full-text README,
+  so the references from INSTALLATION.md and the full-text skill resolve; dated the audit counts in the monthly guide and marked
+  `data/README data.txt` as historical.
+
 ## 2026-12-02 - App 0.3.1: simplified analysis entry and collapsible summaries
 
 - Replaced the broad outcome radio buttons with a dropdown; both outcome

@@ -20,3 +20,21 @@ I CSV `<lotto>_full_text_decisions.csv` e `<lotto>_full_text_human_review.csv` s
 I JSON conservano l'evidenza originale; le correzioni umane restano nel CSV di adjudication.
 Non ricreare Excel separati di manifest e decisioni o un export legacy routing.
 Gli strumenti di importazione storica e le funzioni di compatibilità sono conservati per i vecchi file.
+
+## Note tecniche
+
+- Importazione una tantum di un vecchio workbook operativo senza JSON/CSV:
+  `Rscript scripts/full_text/00_import_existing_decisions.R <lotto>`. È servita per il
+  pilot di ottobre; lo script non sovrascrive artefatti esistenti. La documentazione
+  estesa (contratti dei dati, migrazione, salvaguardie di ripresa) è nella versione
+  del README al commit `0cdd129`.
+- I campi di adjudication si compilano nel foglio `decisioni_full_text`: valori
+  `human_*` coerenti, nota, autore della decisione, data e `adjudication_status = RESOLVED`.
+- Su Windows, se impostazioni locale `C.UTF-8` ereditate corrompono i percorsi
+  accentati (per esempio `Università`), imposta variabili locali al processo prima
+  di avviare R:
+
+  ```powershell
+  $env:LC_ALL = 'English_United States.utf8'
+  $env:LANG = 'English_United States.utf8'
+  ```
