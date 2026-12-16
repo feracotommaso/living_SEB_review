@@ -82,13 +82,13 @@ ui <- navbarPage(
            class = "btn btn-outline-dark"),
     tags$a("Download manual (PDF)", href = manual_pdf_url, target = "_blank", rel = "noopener",
            class = "btn btn-outline-dark"),
-    h3("What you can do"),
-
-    # Simple containers compatible with the existing Bootstrap 3 theme
-    tagList(
+    # Workflow descriptions on the left, quick-start links on the right
+    # (Bootstrap 3 columns stack on narrow screens).
+    fluidRow(
 
       # Workflow descriptions
-      div(
+      column(8,
+        h3("What you can do"),
         div(
           div(tags$strong("Meta-analysis of correlations")),
           div(
@@ -132,19 +132,18 @@ ui <- navbarPage(
       ),
 
       # Quick-start links
-      div(
+      column(4,
+        h3("Quick start"),
         div(
-          div(tags$strong("Quick start")),
+          class = "well",
+          p("Jump straight to a workflow:"),
           div(
-            p("Jump straight to a workflow:"),
-            div(
-              style = "display:flex; flex-direction:column; gap:10px; max-width:320px;",
-              actionButton("go_to_metacor", "Meta-analysis",    class = "btn btn-dark"),
-              actionButton("go_to_metasem", "metaSEM",          class = "btn btn-dark"),
-              actionButton("go_to_review",  "Review browser",   class = "btn btn-outline-dark"),
-              actionButton("go_to_res",     "Resources",        class = "btn btn-outline-dark"),
-              actionButton("go_to_refs",    "About & Citation", class = "btn btn-outline-dark")
-            )
+            style = "display:flex; flex-direction:column; gap:10px; max-width:320px;",
+            actionButton("go_to_metacor", "Meta-analysis",    class = "btn btn-dark"),
+            actionButton("go_to_metasem", "metaSEM",          class = "btn btn-dark"),
+            actionButton("go_to_review",  "Review browser",   class = "btn btn-outline-dark"),
+            actionButton("go_to_res",     "Resources",        class = "btn btn-outline-dark"),
+            actionButton("go_to_refs",    "About & Citation", class = "btn btn-outline-dark")
           )
         )
       )
